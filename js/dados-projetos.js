@@ -56,4 +56,18 @@ const projetos = [
             verSite: "https://gabrielooopi98-max.github.io/site-login/"
         }
     },
+    {
+        titulo: "Site Comunidade",
+        descricao: "Plataforma online para comunidades, permitindo interação entre membros, compartilhamento de conteúdos e eventos.",
+        imagem: "imagens/img-projeto-site-comunidade.png",
+        linguagens: [
+            { nome: "JavaScript", porcentagem: 52.8, cor: "#f1c40f" },
+            { nome: "CSS", porcentagem: 40.6, cor: "#6c3ce9" },
+            { nome: "PLpgSQL", porcentagem: 6.6, cor: "#1339a1" }
+        ],
+        links: {
+            github: "https://github.com/gabrielooopi98-max/site-porao-viciados-em--soulslike",
+            verSite: "https://site-porao-viciados-em-soulslike.vercel.app/"
+        }
+    }
 ]

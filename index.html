@@ -9,12 +9,30 @@
 </head>
 
 <body>
-
     <main>
         <section class="area-cabeçalho">
+            <nav class="navegacao" aria-label="Navegação principal">
+                <a class="marca-navegacao" href="#inicio" aria-label="Início">GM<span>.</span></a>
+                <div class="links-navegacao">
+                    <a href="#sobre-mim">Sobre</a>
+                    <a href="#competencias">Competências</a>
+                    <a href="#trajetoria">Trajetória</a>
+                    <a href="#projetos">Projetos</a>
+                </div>
+                <a class="contato-navegacao">(+55) 64 99676-2701</a>
+            </nav>
+
             <div class="info-perfil">
-                <h2>Gabriel Moreira Martins Ferreira</h2>
-                <p>Desenvolvedor Front-End</p>
+                <span class="rotulo-perfil">Meu Portfólio</span>
+                <h1 id="inicio">Gabriel Moreira<br class="quebra-titulo"> Martins Ferreira</h1>
+                <p class="cargo-perfil">Desenvolvedor Front-End</p>
+                <p class="resumo-perfil">
+                    Estudante de Análise e Desenvolvimento de Sistemas, dedicado a criar interfaces web
+                    responsivas e experiências digitais intuitivas.
+                </p>
+                <div class="acoes-perfil">
+                    <a class="botao-perfil botao-perfil--primario" href="#projetos">Conheça meus projetos <span aria-hidden="true"></span></a>
+                </div>
             </div>
         </section>
 
@@ -88,13 +106,23 @@
                 </div>
 
                 <div class="card-competencia">
+                    <h3>API REST</h3>
+                    <p>Criação e consumo de APIs RESTful, incluindo autenticação, rotas e integração com front-end</p>
+                </div>
+
+                <div class="card-competencia">
+                    <h3>PLpgSQL</h3>
+                    <p>Procedural Language for PostgreSQL — criação de funções, triggers e procedimentos armazenados para manipulação avançada de dados</p>
+                </div>
+
+                <div class="card-competencia">
                     <h3>Responsividade</h3>
                     <p>Design mobile-first, media queries e testes em múltiplos dispositivos e resoluções</p>
                 </div>
             </div>
         </section>
 
-        <section class="area-trajetoria">
+        <section class="area-trajetoria" id="trajetoria">
             <h3>Minha Trajetória</h3>
 
             <div class="timeline">
