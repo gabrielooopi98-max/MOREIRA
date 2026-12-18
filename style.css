@@ -3447,27 +3447,16 @@ html {
 }
 
 /* ========== SÍMBOLO DE CÓDIGO ACIMA DO NOME ========== */
-.simbolo-codigo {
+.banner-rotulo {
     display: block;
     width: 58px;
     margin-bottom: 18px;
     color: #fff;
 }
 
-.simbolo-codigo svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
 /* No celular o texto é centralizado, então o símbolo também */
 @media (max-width: 600px) {
-    .simbolo-codigo {
+    .banner-rotulo {
         width: 52px;
         margin: 0 auto 16px;
     }
@@ -4921,7 +4910,7 @@ h3 {
     }
 
     /* Símbolo menor, mais perto do nome */
-    .simbolo-codigo {
+    .banner-rotulo {
         width: clamp(34px, 10vw, 42px);
         margin: 0 auto 14px;
     }
@@ -5339,19 +5328,13 @@ body {
 }
 
 /* Monograma acima do nome (no lugar do símbolo de código) */
-.simbolo-codigo {
+.banner-rotulo {
     width: 76px;
     margin-bottom: 20px;
 }
 
-.simbolo-codigo img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
 @media (max-width: 600px) {
-    .simbolo-codigo {
+    .banner-rotulo {
         width: clamp(52px, 15vw, 62px);
         margin: 0 auto 16px;
     }
@@ -5365,11 +5348,11 @@ body {
     margin-bottom: 18px;
 }
 
-/* ========== CABEÇALHO DO CELULAR IGUAL AO DO COMPUTADOR ==========
-   Sem menu hambúrguer: em cima o logo e o WhatsApp, embaixo os 4 links */
+/* ========== CABEÇALHO DO CELULAR ==========
+   Só o logo e o WhatsApp, numa linha (sem os links de atalho) */
 @media (max-width: 760px) {
     html {
-        scroll-padding-top: 100px;
+        scroll-padding-top: 72px;
     }
 
     .navegacao {
@@ -5383,7 +5366,7 @@ body {
     .marca {
         display: inline-flex;
         margin-right: auto;
-        padding: 12px 0 4px;
+        padding: 12px 0;
     }
 
     .marca img {
@@ -5394,8 +5377,8 @@ body {
         width: 100%;
     }
 
-    .links-navegacao a {
-        padding: 12px 0 14px;
+    .links-navegacao a:not(.contato-navegacao) {
+        display: none;
     }
 
     /* Número do WhatsApp na mesma linha do logo, à direita */
@@ -5459,22 +5442,17 @@ body {
 
 .titulo-marca img,
 .assinatura-perfil,
-.simbolo-codigo {
+.banner-rotulo {
     width: clamp(320px, 40vw, 580px);
     max-width: 100%;
 }
 
-/* Símbolo de código acima do nome, centralizado em relação ao logo */
-.simbolo-codigo {
+/* Frase acima do logo, entre duas linhas, na largura do logo */
+.banner-rotulo {
     display: flex;
     justify-content: center;
     margin: 0 0 22px;
     color: #f5f5f5;
-}
-
-.simbolo-codigo svg {
-    flex: none;
-    width: 56px;
 }
 
 .titulo-marca img {
@@ -5528,7 +5506,7 @@ body {
 
 /* Entrada dos textos: o símbolo surge, o logo se revela da esquerda para a direita, depois
    a assinatura e o botão. Com "menos movimento" ligado, tudo aparece pronto */
-.simbolo-codigo {
+.banner-rotulo {
     animation: banner-surge 0.6s ease-out both;
 }
 
@@ -5565,7 +5543,7 @@ body {
 @media (min-width: 601px) and (max-width: 900px) {
     .titulo-marca img,
     .assinatura-perfil,
-    .simbolo-codigo {
+    .banner-rotulo {
         width: clamp(380px, 60vw, 500px);
     }
 }
@@ -5584,21 +5562,17 @@ body {
 @media (max-width: 600px) {
     .titulo-marca img,
     .assinatura-perfil,
-    .simbolo-codigo {
+    .banner-rotulo {
         width: min(90vw, 400px);
         margin-left: auto;
         margin-right: auto;
     }
 
-    .simbolo-codigo {
+    .banner-rotulo {
         margin-bottom: 18px;
     }
 
-    .simbolo-codigo svg {
-        width: 46px;
-    }
-
-    .assinatura-perfil {
+        .assinatura-perfil {
         flex-direction: column;
         align-items: center;
         gap: 6px;
@@ -5672,17 +5646,6 @@ body {
     .banner-desenhos__pontos {
         top: 18px;
         left: 112px;
-    }
-}
-
-/* Símbolo: monitor com </> na tela */
-.simbolo-codigo svg {
-    width: 64px;
-}
-
-@media (max-width: 600px) {
-    .simbolo-codigo svg {
-        width: 54px;
     }
 }
 
@@ -6784,5 +6747,317 @@ footer.rodape {
 @media (max-width: 359px) {
     .rodape__conteudo {
         padding-inline: 16px;
+    }
+}
+
+/* ========== BANNER: ESTRUTURA ORGANIZADA ==========
+   De cima para baixo: circuito > frase > logo > nome e cargo > circuito.
+   Os dois circuitos ficam dentro do bloco de texto (nunca encostam nele)
+   e o conjunto fica no meio da altura do banner. */
+section.area-cabeçalho {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(40px, 5vw, 60px);
+    padding-bottom: clamp(40px, 5vw, 60px);
+}
+
+/* mesma coluna do cabeçalho: o texto começa alinhado com o logo lá de cima */
+section.area-cabeçalho .info-perfil {
+    width: 100%;
+    max-width: 1160px;
+    margin-right: auto;
+    margin-left: auto;
+    padding-top: 0;
+}
+
+/* Linhas de circuito com números binários (desenhadas pelo js/codigo-banner.js) */
+.banner-circuito {
+    display: block;
+    width: min(380px, 100%);
+    height: auto;
+    overflow: visible;
+}
+
+.banner-circuito--cima {
+    margin-bottom: 30px;
+}
+
+.banner-circuito--baixo {
+    margin-top: 34px;
+}
+
+.banner-circuito path {
+    fill: none;
+    stroke: #333;
+    stroke-width: 1.5;
+}
+
+/* Detalhes presos às linhas (poucos e discretos, só em tons de cinza) */
+.banner-circuito .banner-circuito__galho {
+    stroke-width: 1.2;
+}
+
+.banner-circuito__pixel {
+    fill: #f5f5f5;
+}
+
+.banner-circuito__pixel--apagado {
+    fill: #4d4d4d;
+}
+
+.banner-circuito__extra path {
+    stroke: #3d3d3d;
+}
+
+.banner-circuito__extra .banner-circuito__traco-2 {
+    stroke: #2c2c2c;
+}
+
+.banner-circuito__extra .banner-circuito__traco-3 {
+    stroke: #222;
+}
+
+.banner-circuito__chave {
+    fill: #5c5c5c;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+/* Tablet: mais respiro em cima, longe da cruzinha e da grade de pontos do canto */
+@media (min-width: 601px) and (max-width: 900px) {
+    section.area-cabeçalho {
+        padding-top: 76px;
+        padding-bottom: 76px;
+    }
+}
+
+/* Celular: tudo centralizado */
+@media (max-width: 600px) {
+    section.area-cabeçalho {
+        padding-top: 36px;
+        padding-bottom: 36px;
+    }
+
+    .banner-circuito {
+        width: min(90vw, 400px);
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .banner-circuito--cima {
+        margin-bottom: 36px;
+    }
+
+    .banner-circuito--baixo {
+        margin-top: 36px;
+    }
+
+    .banner-circuito path {
+        stroke: #4d4d4d;
+    }
+
+    /* no celular a linha ocupa a largura toda: os extras de fora ficam escondidos */
+    .banner-circuito__extra {
+        display: none;
+    }
+}
+
+/* ========== ACABAMENTO: UM PADRÃO SÓ PARA O SITE TODO ==========
+   Eixo: a mesma coluna de 1160px do cabeçalho; no celular, 20px de margem.
+   Títulos das seções: Archivo Black no peso real dela (400), mesmo tamanho,
+   sempre à esquerda. Ritmo: o mesmo espaço antes de cada seção.
+   Tons de texto: #0b0b0b, #4b4b4b, #737373 (e #a3a3a3 só em números
+   decorativos); no escuro, #f5f5f5 e #a3a3a3.
+   Cantos: 10px em botões e abas, 16px em painéis; 7px só nos cartões de visita. */
+:root {
+    --secao-espaco: clamp(72px, 9vw, 128px);
+    --titulo-espaco: clamp(32px, 4vw, 48px);
+}
+
+/* Ritmo vertical: cada seção abre com o mesmo espaço; a última também fecha com ele */
+main > section.area-sobre-mim,
+main > section.area-minhas-competencias,
+main > section.area-meus-projetos,
+main > section.area-faq,
+main > section.area-contato {
+    padding-top: var(--secao-espaco);
+    padding-bottom: 0;
+}
+
+main > section.area-contato {
+    padding-bottom: var(--secao-espaco);
+}
+
+/* Títulos das seções */
+#competencias > h2,
+#projetos > h2,
+#duvidas .faq__intro h2,
+#contato .contato__intro h2 {
+    max-width: none;
+    margin: 0 0 var(--titulo-espaco);
+    color: #0b0b0b;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.7rem) !important;
+    font-weight: 400;
+    font-synthesis: none;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-align: left;
+    text-wrap: balance;
+}
+
+#competencias > h2::after,
+#projetos > h2::after {
+    content: none;
+}
+
+/* Título com texto logo embaixo: espaço curto */
+#competencias > h2,
+#duvidas .faq__intro h2,
+#contato .contato__intro h2 {
+    margin-bottom: 16px;
+}
+
+/* Soluções: introdução e conteúdo na mesma coluna das outras seções */
+#competencias .intro-competencias {
+    max-width: 60ch;
+    margin: 0;
+    text-align: left;
+}
+
+#competencias .servicos {
+    max-width: none;
+    margin: var(--titulo-espaco) 0 0;
+}
+
+#competencias .processo {
+    max-width: none;
+    margin-right: 0;
+    margin-left: 0;
+}
+
+#competencias .processo__titulo {
+    text-align: left;
+}
+
+#projetos .cards-projetos-grid {
+    margin-top: 0;
+}
+
+/* Rodapé na mesma coluna (1160px de conteúdo + 20px de cada lado) */
+footer.rodape .rodape__conteudo {
+    max-width: 1200px;
+}
+
+/* Cantos e sombras */
+#competencias .servicos__aba {
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+#competencias .servico-painel,
+#projetos .projeto__vitrine {
+    border-radius: 16px;
+}
+
+#contato .contato__whats {
+    border-radius: 10px;
+}
+
+/* Tons e tamanhos mínimos (nada abaixo de 12px) */
+#competencias .servico-painel__lista li {
+    color: #4b4b4b;
+}
+
+#duvidas .faq__num {
+    color: #a3a3a3;
+}
+
+.links-navegacao .contato-navegacao {
+    color: #f5f5f5;
+}
+
+#competencias .servico-painel__rotulo,
+#competencias .processo__num {
+    font-size: 0.75rem;
+}
+
+/* Banner: a frase que diz o que é feito e para quem, embaixo do logo,
+   separada dele pela linha fina na largura do logo */
+.texto-perfil .banner-frase {
+    width: clamp(320px, 40vw, 580px);
+    max-width: 100%;
+    margin: 22px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(245, 245, 245, 0.2);
+    color: #a3a3a3;
+    font-size: 1.06rem;
+    font-weight: 400;
+    line-height: 1.6;
+    text-wrap: pretty;
+    animation: banner-surge 0.6s ease-out 0.6s both;
+}
+
+.texto-perfil .banner-frase strong {
+    color: #f5f5f5;
+    font-weight: 500;
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .texto-perfil .banner-frase {
+        width: clamp(380px, 60vw, 500px);
+    }
+}
+
+@media (max-width: 600px) {
+    main > section.area-sobre-mim,
+    main > section.area-minhas-competencias,
+    main > section.area-meus-projetos,
+    main > section.area-faq,
+    main > section.area-contato,
+    main > section.area-cabeçalho {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    #duvidas .faq__intro h2,
+    #contato .contato__intro h2 {
+        margin-bottom: 12px;
+    }
+
+    .texto-perfil .banner-frase {
+        width: min(90vw, 400px);
+        margin: 18px auto 0;
+        padding-top: 14px;
+        font-size: 1rem;
+        text-align: center;
+    }
+}
+
+/* ========== ROLAGEM: CONTEÚDO APARECE SUAVEMENTE (js/revelar.js) ==========
+   Usa opacity + translate (não mexe no transform que alguns itens já têm).
+   Só vale quando o script roda; com "reduzir movimento" o script não faz nada. */
+.js-revelar .revelar {
+    opacity: 0;
+    translate: 0 28px;
+    animation: none;
+    transition:
+        opacity 0.7s ease var(--revelar-atraso, 0ms),
+        translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--revelar-atraso, 0ms);
+}
+
+.js-revelar .revelar.revelado {
+    opacity: 1;
+    translate: 0 0;
+}
+
+@media print {
+    .js-revelar .revelar {
+        opacity: 1;
+        translate: none;
+        transition: none;
     }
 }

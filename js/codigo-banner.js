@@ -1,7 +1,8 @@
 // BANNER: TELÃO DE CÓDIGO À DIREITA + DESENHOS À ESQUERDA
 // À direita, uma tela de editor em perspectiva com um código fictício (parado).
 // À esquerda, nos espaços vazios em volta do texto: listras, cantoneiras,
-// cruzinha, grade de pontos, régua, linhas de circuito e números binários.
+// cruzinha, grade de pontos e régua. As linhas de circuito com números binários
+// ficam em cima e embaixo do texto.
 // Tudo decorativo (escondido de leitores de tela) e sem animação.
 (function () {
     const banner = document.querySelector('.area-cabeçalho');
@@ -116,19 +117,58 @@ renderizarServicos(servicos);
 
     desenhos.append(criar('span', 'banner-desenhos__listras'));
 
-    // Linha de circuito com binários embaixo dos botões
+    // Linhas de circuito com binários: uma em cima e outra embaixo do texto,
+    // espelhadas. Ficam dentro do bloco de texto, então nunca encostam nele.
     const SVG = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(SVG, 'svg');
-    svg.setAttribute('class', 'banner-desenhos__circuito');
-    svg.setAttribute('viewBox', '0 0 440 110');
+    const textoPerfil = banner.querySelector('.texto-perfil');
 
-    const CAMINHO = 'M6 26 H150 L180 56 H300 L330 26 H430';
-    svg.innerHTML = `
-        <path d="${CAMINHO}" />
-        <circle class="banner-desenhos__ponta" cx="6" cy="26" r="5" />
-        <circle class="banner-desenhos__ponta" cx="430" cy="26" r="5" />
-        <text x="240" y="96" class="banner-desenhos__binario">0010100010</text>
-    `;
+    // Detalhes pequenos presos às linhas: um galho com nó, dois "pixels" e,
+    // só em telas largas (fora da caixa do desenho), um tracejado e um { •• }
+    const DETALHES_CIMA = `
+        <path class="banner-circuito__galho" d="M96 84 V68 L84 56" />
+        <circle class="banner-desenhos__ponta" cx="84" cy="56" r="3" />
+        <rect class="banner-circuito__pixel" x="356" y="62" width="6" height="6" />
+        <rect class="banner-circuito__pixel banner-circuito__pixel--apagado" x="368" y="52" width="4" height="4" />
+        <g class="banner-circuito__extra">
+            <path d="M446 84 H460" />
+            <path class="banner-circuito__traco-2" d="M468 84 H476" />
+            <path class="banner-circuito__traco-3" d="M484 84 H488" />
+        </g>`;
+    const DETALHES_BAIXO = `
+        <path class="banner-circuito__galho" d="M360 26 V42 L372 54" />
+        <circle class="banner-desenhos__ponta" cx="372" cy="54" r="3" />
+        <rect class="banner-circuito__pixel" x="62" y="40" width="6" height="6" />
+        <rect class="banner-circuito__pixel banner-circuito__pixel--apagado" x="50" y="52" width="4" height="4" />
+        <g class="banner-circuito__extra">
+            <text class="banner-circuito__chave" x="458" y="34">{</text>
+            <rect class="banner-circuito__pixel" x="476" y="24" width="4" height="4" />
+            <rect class="banner-circuito__pixel" x="486" y="24" width="4" height="4" />
+            <text class="banner-circuito__chave" x="496" y="34">}</text>
+        </g>`;
+
+    function circuito(lado) {
+        const cima = lado === 'cima';
+        const el = document.createElementNS(SVG, 'svg');
+        el.setAttribute('class', 'banner-circuito banner-circuito--' + lado);
+        el.setAttribute('viewBox', cima ? '0 10 440 82' : '0 18 440 82');
+        el.setAttribute('aria-hidden', 'true');
+        el.setAttribute('focusable', 'false');
+        const y = cima ? 84 : 26;
+        const curva = cima ? 54 : 56;
+        el.innerHTML = `
+            <path d="M6 ${y} H150 L180 ${curva} H300 L330 ${y} H430" />
+            <circle class="banner-desenhos__ponta" cx="6" cy="${y}" r="5" />
+            <circle class="banner-desenhos__ponta" cx="430" cy="${y}" r="5" />
+            <text x="240" y="${cima ? 24 : 96}" class="banner-desenhos__binario">${cima ? '0100010100' : '0010100010'}</text>
+            ${cima ? DETALHES_CIMA : DETALHES_BAIXO}
+        `;
+        return el;
+    }
+
+    if (textoPerfil) {
+        textoPerfil.prepend(circuito('cima'));
+        textoPerfil.append(circuito('baixo'));
+    }
 
 
     // Detalhes: cantoneiras em "L", cruzinha, grade de pontos e régua
@@ -146,7 +186,7 @@ renderizarServicos(servicos);
         <circle class="banner-desenhos__ponta" cx="12" cy="6" r="5" />
     `;
 
-    desenhos.append(svg, trilho);
+    desenhos.append(trilho);
 
     banner.prepend(telao, desenhos);
 })();
