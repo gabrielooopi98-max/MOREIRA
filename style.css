@@ -1715,12 +1715,6 @@ footer {
     --cor-destaque: #0b0b0b;
 }
 
-body {
-    background-color: #fafafa;
-    background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.07) 1px, transparent 0);
-    background-size: 24px 24px;
-}
-
 :focus-visible {
     outline-color: #0b0b0b;
 }
@@ -3388,11 +3382,11 @@ html {
 
     /* Telão mais escuro no centro (atrás do texto) e mais visível nas bordas */
     .codigo-fundo__desfoque {
-        background: radial-gradient(ellipse 85% 48% at 50% 54%, rgba(11, 11, 11, 0.9) 0%, rgba(11, 11, 11, 0.72) 55%, rgba(11, 11, 11, 0.18) 100%);
+        background: radial-gradient(ellipse 92% 50% at 50% 50%, rgba(11, 11, 11, 0.93) 0%, rgba(11, 11, 11, 0.82) 55%, rgba(11, 11, 11, 0.26) 100%);
     }
 
     .editor {
-        opacity: 0.5;
+        opacity: 0.42;
     }
 
     /* Cargo com um traço fino de cada lado */
@@ -4953,11 +4947,6 @@ h3 {
     /* Botão mais perto do texto */
     .acoes-perfil {
         margin-top: 26px;
-    }
-
-    /* Escurecimento do fundo centrado no bloco de texto */
-    .codigo-fundo__desfoque {
-        background: radial-gradient(ellipse 90% 46% at 50% 50%, rgba(11, 11, 11, 0.9) 0%, rgba(11, 11, 11, 0.74) 55%, rgba(11, 11, 11, 0.22) 100%);
     }
 
     /* Circuito com os binários no rodapé do banner */
@@ -6833,7 +6822,7 @@ section.area-cabeçalho .info-perfil {
     }
 
     .banner-circuito {
-        width: min(90vw, 400px);
+        width: min(90vw, 100%, 400px);
         margin-right: auto;
         margin-left: auto;
     }
@@ -6922,7 +6911,7 @@ main > section.area-contato {
     content: "";
     position: static;
     display: block;
-    flex: 0 1 clamp(32px, 14vw, 200px);
+    flex: 0 100 clamp(32px, 14vw, 200px); /* as linhas encolhem antes do texto quebrar */
     width: auto;
     height: 7px;
     margin: 0;
@@ -6944,45 +6933,26 @@ main > section.area-contato {
         linear-gradient(#0b0b0b, #0b0b0b) left center / 7px 7px no-repeat;
 }
 
-/* Celular: linhas curtas e o título sempre numa linha só (um pouco menor
-   até 400px); nas telas bem estreitas não sobra espaço, então só o título */
+/* Celular: o título pode quebrar em duas linhas, e o detalhe vai para
+   baixo dele, centralizado: uma linha fina com um quadradinho em cada ponta */
 @media (max-width: 600px) {
     #projetos > h2 {
-        gap: 10px;
-        white-space: nowrap;
+        flex-direction: column;
+        gap: 16px;
     }
 
-    #projetos > h2::before,
-    #projetos > h2::after {
-        flex: 0 1 56px;
-        min-width: 0;
-        height: 6px;
-    }
-
-    /* No celular o quadradinho fica na ponta de fora, para não parecer marcador de lista */
     #projetos > h2::before {
-        background:
-            linear-gradient(#c4c4c4, #c4c4c4) right center / calc(100% - 6px) 1px no-repeat,
-            linear-gradient(#0b0b0b, #0b0b0b) left center / 6px 6px no-repeat;
-    }
-
-    #projetos > h2::after {
-        background:
-            linear-gradient(#c4c4c4, #c4c4c4) left center / calc(100% - 6px) 1px no-repeat,
-            linear-gradient(#0b0b0b, #0b0b0b) right center / 6px 6px no-repeat;
-    }
-}
-
-@media (max-width: 400px) {
-    #projetos > h2 {
-        font-size: 1.65rem !important;
-    }
-}
-
-@media (max-width: 359px) {
-    #projetos > h2::before,
-    #projetos > h2::after {
         display: none;
+    }
+
+    #projetos > h2::after {
+        flex: none;
+        width: 96px;
+        height: 6px;
+        background:
+            linear-gradient(#0b0b0b, #0b0b0b) left center / 6px 6px no-repeat,
+            linear-gradient(#c4c4c4, #c4c4c4) center / calc(100% - 12px) 1px no-repeat,
+            linear-gradient(#0b0b0b, #0b0b0b) right center / 6px 6px no-repeat;
     }
 }
 
@@ -7154,11 +7124,12 @@ footer.rodape .rodape__conteudo {
     }
 
     .texto-perfil .banner-frase {
-        width: min(90vw, 400px);
+        width: min(90vw, 100%, 400px);
         margin: 18px auto 0;
         padding-top: 14px;
         font-size: 1rem;
         text-align: center;
+        text-wrap: balance;
     }
 }
 
@@ -7423,6 +7394,379 @@ a.whats-flutuante:focus-visible {
 
     #competencias .servicos__aba:nth-child(even) {
         border-left: 1px solid #dcdcdc;
+    }
+}
+
+/* ========== SOLUÇÕES: PAINÉIS EM FORMATO DE FICHA ==========
+   Cada opção mostra o número (igual ao da aba), o título, o texto e uma ficha:
+   o que está incluso em linhas finas com um quadradinho preto (os mesmos
+   "pixels" do banner) e, ao lado, para quem é. Fundo das telas liso e sombras leves. */
+#competencias .servico-painel__palco {
+    border-bottom-color: #e2e2e2;
+    background: #ededed;
+}
+
+#competencias .exemplo__janela {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 18px 34px -22px rgba(0, 0, 0, 0.32);
+}
+
+#competencias .exemplo__celular {
+    box-shadow: 0 18px 32px -20px rgba(0, 0, 0, 0.42);
+}
+
+#competencias .servico-painel__indice {
+    display: block;
+    margin-bottom: 8px;
+    color: #737373;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.14em;
+}
+
+#competencias .servico-painel__detalhes {
+    margin-top: 28px;
+    padding-top: 0;
+    border-top: 0;
+}
+
+#competencias .servico-painel__rotulo {
+    margin-bottom: 12px;
+}
+
+#competencias .servico-painel__lista {
+    gap: 0;
+    border-top: 1px solid #e3e3e3;
+}
+
+#competencias .servico-painel__lista li {
+    padding: 11px 0 11px 20px;
+    border-bottom: 1px solid #e3e3e3;
+    line-height: 1.5;
+}
+
+#competencias .servico-painel__lista li::before {
+    top: calc(11px + 0.75em - 3px);
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 0;
+    background: #0b0b0b;
+}
+
+#competencias .servico-painel__lista li::after {
+    content: none;
+}
+
+#competencias .servico-painel__ideal {
+    padding-top: 11px;
+    border-top: 1px solid #e3e3e3;
+}
+
+/* Tablet e computador: as duas colunas da ficha separadas por uma linha fina */
+@media (min-width: 601px) {
+    #competencias .servico-painel__detalhes {
+        gap: 0;
+    }
+
+    #competencias .servico-painel__detalhes > div:first-child {
+        padding-right: 28px;
+    }
+
+    #competencias .servico-painel__detalhes > div + div {
+        padding-left: 28px;
+        border-left: 1px solid #e3e3e3;
+    }
+}
+
+/* Computador: o botão sempre no pé do painel (os painéis têm a altura do maior) */
+@media (min-width: 961px) {
+    #competencias .servico-painel {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #competencias .servico-painel__conteudo {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #competencias .servico-painel__detalhes {
+        align-self: stretch;
+        margin-bottom: 32px;
+    }
+
+    #competencias .servico-painel__botao {
+        margin-top: auto;
+    }
+}
+
+/* ========== PROJETOS: CARD EM FORMATO DE FICHA ==========
+   Mesma linguagem dos painéis de Soluções: palco liso com sombras leves e,
+   embaixo, número e tipo do projeto, nome, descrição e botão; ao lado, o que
+   tem no projeto em linhas finas com um quadradinho preto. */
+#projetos .projeto__vitrine {
+    border-color: #e2e2e2;
+    background: #ededed;
+}
+
+#projetos .projeto__janela {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 24px 44px -28px rgba(0, 0, 0, 0.34);
+}
+
+#projetos .projeto__celular {
+    box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+#projetos .projeto__info {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+    padding: 36px 0 0;
+}
+
+#projetos .projeto__texto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-right: 48px;
+}
+
+#projetos .projeto__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 12px;
+    color: #737373;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+#projetos .projeto__numero {
+    color: #0b0b0b;
+    font-variant-numeric: tabular-nums;
+}
+
+#projetos .projeto__categoria {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#projetos .projeto__categoria::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: #c4c4c4;
+}
+
+#projetos .projeto__descricao {
+    margin-top: 12px;
+}
+
+#projetos .projeto__botao {
+    margin-top: 28px;
+}
+
+#projetos .projeto__ficha {
+    padding-left: 48px;
+    border-left: 1px solid #e3e3e3;
+}
+
+#projetos .projeto__rotulo {
+    display: block;
+    margin-bottom: 12px;
+    color: #0b0b0b;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+#projetos .projeto__lista {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #e3e3e3;
+    list-style: none;
+}
+
+#projetos .projeto__lista li {
+    position: relative;
+    padding: 11px 0 11px 20px;
+    border-bottom: 1px solid #e3e3e3;
+    color: #4b4b4b;
+    font-size: 0.96rem;
+    line-height: 1.5;
+}
+
+#projetos .projeto__lista li::before {
+    content: "";
+    position: absolute;
+    top: calc(11px + 0.75em - 3px);
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background: #0b0b0b;
+}
+
+/* Sem a lista: número, tipo e nome à esquerda; descrição e botão à direita */
+@media (min-width: 901px) {
+    #projetos .projeto__info--sem-ficha {
+        grid-template-areas:
+            "meta   desc"
+            "titulo desc"
+            "titulo botao";
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        grid-template-rows: auto auto 1fr;
+        column-gap: 64px;
+    }
+
+    #projetos .projeto__info--sem-ficha .projeto__texto {
+        display: contents;
+    }
+
+    #projetos .projeto__info--sem-ficha .projeto__meta { grid-area: meta; }
+    #projetos .projeto__info--sem-ficha .projeto__titulo { grid-area: titulo; }
+
+    #projetos .projeto__info--sem-ficha .projeto__descricao {
+        grid-area: desc;
+        margin-top: 0;
+    }
+
+    #projetos .projeto__info--sem-ficha .projeto__botao {
+        grid-area: botao;
+        justify-self: start;
+        align-self: start;
+        margin-top: 24px;
+    }
+}
+
+/* Tablet e celular: tudo numa coluna, com o botão no fim, depois da lista */
+@media (max-width: 900px) {
+    #projetos .projeto__info {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-top: 28px;
+    }
+
+    #projetos .projeto__texto {
+        display: contents;
+    }
+
+    #projetos .projeto__meta { order: 1; }
+    #projetos .projeto__titulo { order: 2; }
+    #projetos .projeto__descricao { order: 3; }
+    #projetos .projeto__ficha { order: 4; }
+    #projetos .projeto__botao { order: 5; align-self: flex-start; }
+
+    #projetos .projeto__ficha {
+        margin-top: 24px;
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    #projetos .projeto__botao {
+        margin-top: 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    #projetos .projeto__botao {
+        align-self: stretch;
+        margin-top: 24px;
+    }
+}
+
+/* ========== DÚVIDAS: ACABAMENTO ==========
+   Sem as bolinhas de + e − (padrão de modelo pronto): só o sinal, em traço
+   fino, que vira − ao abrir. A pergunta aberta ganha o número em preto. */
+#duvidas .faq__icone {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+#duvidas .faq__icone::before,
+#duvidas .faq__icone::after {
+    width: 16px;
+    height: 1.5px;
+    background: #0b0b0b;
+}
+
+#duvidas .faq__item[open] .faq__icone {
+    border: 0;
+    background: none;
+}
+
+#duvidas .faq__item[open] .faq__icone::before,
+#duvidas .faq__item[open] .faq__icone::after {
+    background: #0b0b0b;
+}
+
+#duvidas .faq__item[open] .faq__num {
+    color: #0b0b0b;
+}
+
+/* "Me chama no WhatsApp" não se parte entre duas linhas */
+#duvidas .faq__outra a {
+    white-space: nowrap;
+}
+
+#duvidas .faq__pergunta {
+    padding-right: 6px;
+}
+
+@media (hover: hover) {
+    #duvidas .faq__pergunta:hover .faq__texto-pergunta {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 5px;
+    }
+}
+
+/* ========== FUNDO CLARO: PAPEL TÉCNICO ==========
+   O mesmo cinza claro de sempre, com um grão de papel bem fino (o site
+   "impresso" no mesmo papel do cartão de visita) no lugar da grade de pontos.
+   Em telas largas, duas linhas-guia finas logo fora da coluna do conteúdo,
+   com marcas a cada 96px, como a margem de uma folha técnica. */
+:root {
+    --fundo-papel: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27p%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.8%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeDiffuseLighting%20lighting-color%3D%27%23fff%27%20surfaceScale%3D%271.2%27%3E%3CfeDistantLight%20azimuth%3D%2745%27%20elevation%3D%2760%27%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23p)%27%20opacity%3D%270.1%27%2F%3E%3C%2Fsvg%3E");
+    --fundo-guia: #e2e2e2;
+}
+
+body {
+    background-color: #f5f5f5;
+    background-image: var(--fundo-papel);
+    background-size: 220px 220px;
+    background-repeat: repeat;
+    background-attachment: scroll;
+}
+
+@media (min-width: 1260px) {
+    body {
+        background-image:
+            linear-gradient(var(--fundo-guia), var(--fundo-guia)),
+            linear-gradient(var(--fundo-guia), var(--fundo-guia)),
+            repeating-linear-gradient(180deg, var(--fundo-guia) 0 1px, transparent 1px 96px),
+            repeating-linear-gradient(180deg, var(--fundo-guia) 0 1px, transparent 1px 96px),
+            var(--fundo-papel);
+        background-position:
+            calc(50% - 604px) 0,
+            calc(50% + 604px) 0,
+            calc(50% - 604px - 3px) 48px,
+            calc(50% + 604px - 3px) 48px,
+            0 0;
+        background-size: 1px 100%, 1px 100%, 7px 100%, 7px 100%, 220px 220px;
+        background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
     }
 }
 
