@@ -59,7 +59,7 @@
                 else visiveis.delete(entrada.target);
             });
             whats.classList.toggle('whats-flutuante--visivel', visiveis.size === 0);
-        }, { rootMargin: '0px 0px -20px 0px' });
+        }, { rootMargin: '0px' });
         areas.forEach((area) => observador.observe(area));
     }
 })();
