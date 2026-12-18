@@ -5773,7 +5773,7 @@ body {
    de pedir orçamento (a escolha entra na mensagem do WhatsApp).
    Direita: cartão de visita (verso preto com a logo atrás, frente branca
    com nome, cargo e contatos clicáveis).
-   Celular: texto > cartão > pedido */
+   Celular: texto > cartão */
 .area-contato {
     max-width: 1200px;
     padding: clamp(40px, 6vw, 72px) 20px clamp(32px, 5vw, 64px);
@@ -5782,9 +5782,7 @@ body {
 .contato {
     display: grid;
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    grid-template-areas:
-        "intro cartoes"
-        "pedido cartoes";
+    grid-template-areas: "intro cartoes";
     gap: 30px clamp(40px, 6vw, 88px);
     max-width: 1160px;
     margin: 0 auto;
@@ -5793,12 +5791,7 @@ body {
 
 .contato__intro {
     grid-area: intro;
-    align-self: end;
-}
-
-.contato__pedido {
-    grid-area: pedido;
-    align-self: start;
+    align-self: center;
 }
 
 .contato__cartoes {
@@ -6244,8 +6237,7 @@ body {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
             "intro"
-            "cartoes"
-            "pedido";
+            "cartoes";
         gap: 34px;
     }
 
@@ -6870,7 +6862,8 @@ section.area-cabeçalho .info-perfil {
    sempre à esquerda. Ritmo: o mesmo espaço antes de cada seção.
    Tons de texto: #0b0b0b, #4b4b4b, #737373 (e #a3a3a3 só em números
    decorativos); no escuro, #f5f5f5 e #a3a3a3.
-   Cantos: 10px em botões e abas, 16px em painéis; 7px só nos cartões de visita. */
+   Cantos: 16px em painéis, 2px nos botões (veja BOTÕES), abas sem canto;
+   7px só nos cartões de visita. */
 :root {
     --secao-espaco: clamp(72px, 9vw, 128px);
     --titulo-espaco: clamp(32px, 4vw, 48px);
@@ -6914,6 +6907,85 @@ main > section.area-contato {
     content: none;
 }
 
+/* Projetos: título centralizado (pedido do Gabriel), com uma linha fina de
+   cada lado que termina num quadradinho perto do texto, como os circuitos do banner */
+#projetos > h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 2.4vw, 28px);
+    text-align: center;
+}
+
+#projetos > h2::before,
+#projetos > h2::after {
+    content: "";
+    position: static;
+    display: block;
+    flex: 0 1 clamp(32px, 14vw, 200px);
+    width: auto;
+    height: 7px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    transform: none;
+    animation: none;
+}
+
+#projetos > h2::before {
+    background:
+        linear-gradient(#c4c4c4, #c4c4c4) left center / calc(100% - 7px) 1px no-repeat,
+        linear-gradient(#0b0b0b, #0b0b0b) right center / 7px 7px no-repeat;
+}
+
+#projetos > h2::after {
+    background:
+        linear-gradient(#c4c4c4, #c4c4c4) right center / calc(100% - 7px) 1px no-repeat,
+        linear-gradient(#0b0b0b, #0b0b0b) left center / 7px 7px no-repeat;
+}
+
+/* Celular: linhas curtas e o título sempre numa linha só (um pouco menor
+   até 400px); nas telas bem estreitas não sobra espaço, então só o título */
+@media (max-width: 600px) {
+    #projetos > h2 {
+        gap: 10px;
+        white-space: nowrap;
+    }
+
+    #projetos > h2::before,
+    #projetos > h2::after {
+        flex: 0 1 56px;
+        min-width: 0;
+        height: 6px;
+    }
+
+    /* No celular o quadradinho fica na ponta de fora, para não parecer marcador de lista */
+    #projetos > h2::before {
+        background:
+            linear-gradient(#c4c4c4, #c4c4c4) right center / calc(100% - 6px) 1px no-repeat,
+            linear-gradient(#0b0b0b, #0b0b0b) left center / 6px 6px no-repeat;
+    }
+
+    #projetos > h2::after {
+        background:
+            linear-gradient(#c4c4c4, #c4c4c4) left center / calc(100% - 6px) 1px no-repeat,
+            linear-gradient(#0b0b0b, #0b0b0b) right center / 6px 6px no-repeat;
+    }
+}
+
+@media (max-width: 400px) {
+    #projetos > h2 {
+        font-size: 1.65rem !important;
+    }
+}
+
+@media (max-width: 359px) {
+    #projetos > h2::before,
+    #projetos > h2::after {
+        display: none;
+    }
+}
+
 /* Título com texto logo embaixo: espaço curto */
 #competencias > h2,
 #duvidas .faq__intro h2,
@@ -6947,24 +7019,34 @@ main > section.area-contato {
     margin-top: 0;
 }
 
-/* Rodapé na mesma coluna (1160px de conteúdo + 20px de cada lado) */
+/* Mesma coluna do cabeçalho em todas as seções: 1160px de conteúdo e,
+   abaixo disso, 24px de margem (no celular, 20px; veja mais abaixo) */
 footer.rodape .rodape__conteudo {
     max-width: 1200px;
 }
 
-/* Cantos e sombras */
-#competencias .servicos__aba {
-    border-radius: 10px;
-    box-shadow: none;
+@media (min-width: 601px) {
+    main > section.area-cabeçalho,
+    main > section.area-sobre-mim,
+    main > section.area-minhas-competencias,
+    main > section.area-meus-projetos,
+    main > section.area-faq,
+    main > section.area-contato,
+    footer.rodape .rodape__conteudo {
+        max-width: 1208px;
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+
+    main > section.area-cabeçalho {
+        max-width: none;
+    }
 }
 
+/* Cantos e sombras */
 #competencias .servico-painel,
 #projetos .projeto__vitrine {
     border-radius: 16px;
-}
-
-#contato .contato__whats {
-    border-radius: 10px;
 }
 
 /* Tons e tamanhos mínimos (nada abaixo de 12px) */
@@ -6983,6 +7065,37 @@ footer.rodape .rodape__conteudo {
 #competencias .servico-painel__rotulo,
 #competencias .processo__num {
     font-size: 0.75rem;
+}
+
+/* Banner: "Desenvolvimento Web" acima do logo, entre duas linhas finas,
+   na largura do logo (fecha com a linha de baixo, que fica sobre a frase) */
+.info-perfil .banner-rotulo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: clamp(320px, 40vw, 580px);
+    max-width: 100%;
+    margin: 0 0 22px;
+    color: #a3a3a3;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.info-perfil .banner-rotulo::before,
+.info-perfil .banner-rotulo::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(245, 245, 245, 0.2);
+}
+
+/* tira o espaço que o espaçamento das letras deixa depois da última */
+.info-perfil .banner-rotulo span {
+    margin-right: -0.3em;
 }
 
 /* Banner: a frase que diz o que é feito e para quem, embaixo do logo,
@@ -7007,7 +7120,8 @@ footer.rodape .rodape__conteudo {
 }
 
 @media (min-width: 601px) and (max-width: 900px) {
-    .texto-perfil .banner-frase {
+    .texto-perfil .banner-frase,
+    .info-perfil .banner-rotulo {
         width: clamp(380px, 60vw, 500px);
     }
 }
@@ -7028,12 +7142,287 @@ footer.rodape .rodape__conteudo {
         margin-bottom: 12px;
     }
 
+    .info-perfil .banner-rotulo {
+        width: min(90vw, 400px);
+        gap: 12px;
+        margin: 0 auto 18px;
+        letter-spacing: 0.24em;
+    }
+
+    .info-perfil .banner-rotulo span {
+        margin-right: -0.24em;
+    }
+
     .texto-perfil .banner-frase {
         width: min(90vw, 400px);
         margin: 18px auto 0;
         padding-top: 14px;
         font-size: 1rem;
         text-align: center;
+    }
+}
+
+/* ========== BOTÕES: ESTILO GMMF ==========
+   Texto em maiúsculas espaçadas (como o "WEB DEVELOPMENT" do logo) e um ícone
+   só, numa célula quadrada à direita, separada por uma linha fina: WhatsApp
+   quando abre o WhatsApp, ↗ quando abre um site. Cantos quase retos, como a
+   geometria do logo. No hover nada pula nem ganha sombra: só a célula do
+   ícone fica branca. */
+#competencias .servico-painel__botao,
+#projetos .projeto__botao,
+a.whats-flutuante {
+    --celula: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    min-height: var(--celula);
+    padding: 0 calc(var(--celula) + 24px) 0 22px;
+    border-radius: 2px;
+    background: #0b0b0b;
+    color: #f5f5f5;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.14em;
+    text-align: left;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+#competencias .servico-painel__botao,
+#projetos .projeto__botao {
+    position: relative;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Flutuante (celular): célula um pouco menor e só um contorno fino, sem sombra borrada */
+a.whats-flutuante {
+    --celula: 48px;
+    box-shadow: 0 0 0 1px rgba(245, 245, 245, 0.14);
+}
+
+/* Linha fina entre o texto e a célula */
+#competencias .servico-painel__botao::before,
+#projetos .projeto__botao::before,
+a.whats-flutuante::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: var(--celula);
+    bottom: 0;
+    width: 1px;
+    background: rgba(245, 245, 245, 0.2);
+}
+
+/* Fundo da célula (fica branco no hover) */
+#competencias .servico-painel__botao::after,
+#projetos .projeto__botao::after,
+a.whats-flutuante::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--celula);
+    border-radius: 0 2px 2px 0;
+    background: transparent;
+    transition: background-color 0.2s ease;
+}
+
+/* O ícone, no meio da célula */
+#competencias .servico-painel__botao svg,
+#projetos .projeto__botao svg,
+a.whats-flutuante svg {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    right: calc(var(--celula) / 2);
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    color: #f5f5f5;
+    transform: translate(50%, -50%);
+    transition: color 0.2s ease;
+}
+
+@media (hover: hover) {
+    #competencias .servico-painel__botao:hover,
+    #projetos .projeto__botao:hover,
+    a.whats-flutuante:hover {
+        background: #0b0b0b;
+        box-shadow: none;
+    }
+
+    a.whats-flutuante:hover {
+        box-shadow: 0 0 0 1px rgba(245, 245, 245, 0.14);
+    }
+
+    #competencias .servico-painel__botao:hover::after,
+    #projetos .projeto__botao:hover::after,
+    a.whats-flutuante:hover::after {
+        background: #f5f5f5;
+    }
+
+    #competencias .servico-painel__botao:hover svg,
+    #projetos .projeto__botao:hover svg,
+    a.whats-flutuante:hover svg {
+        color: #0b0b0b;
+        transform: translate(50%, -50%);
+    }
+}
+
+#competencias .servico-painel__botao:focus-visible,
+#projetos .projeto__botao:focus-visible,
+a.whats-flutuante:focus-visible {
+    outline: 2px solid #0b0b0b;
+    outline-offset: 3px;
+}
+
+/* O espaço antes de "de site" (o flex descarta o espaço do texto) */
+#competencias .servico-painel__botao .botao__detalhe {
+    margin-left: 0.42em;
+}
+
+/* Celulares bem estreitos: menos folga para o texto caber em uma linha */
+@media (max-width: 359px) {
+    #competencias .servico-painel__botao,
+    #projetos .projeto__botao {
+        padding: 0 calc(var(--celula) + 16px) 0 16px;
+        letter-spacing: 0.1em;
+    }
+}
+
+/* Celular: no botão dos serviços fica só "Pedir orçamento" (o título do
+   painel já diz qual é o serviço); o resto continua para leitores de tela */
+@media (max-width: 600px) {
+    #competencias .servico-painel__botao .botao__detalhe {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+/* ========== SOLUÇÕES: OPÇÕES EM LISTA ==========
+   Sem cartões nem pílulas: as opções são uma lista separada por linhas finas.
+   A escolhida fica com o texto em preto e um traço preto à esquerda. */
+#competencias .servicos__abas {
+    gap: 0;
+    border-top: 1px solid #dcdcdc;
+}
+
+#competencias .servicos__aba {
+    padding: 22px 16px 22px 24px;
+    border: 0;
+    border-bottom: 1px solid #dcdcdc;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transition: color 0.2s ease;
+}
+
+#competencias .servicos__aba .servicos__aba-titulo {
+    color: #4b4b4b;
+    transition: color 0.2s ease;
+}
+
+#competencias .servicos__aba[aria-selected="true"] {
+    background: transparent;
+    box-shadow: none;
+}
+
+#competencias .servicos__aba[aria-selected="true"] .servicos__aba-titulo {
+    color: #0b0b0b;
+}
+
+#competencias .servicos__aba::before {
+    top: -1px;
+    bottom: -1px;
+    border-radius: 0;
+}
+
+@media (hover: hover) {
+    #competencias .servicos__aba[aria-selected="false"]:hover {
+        background: transparent;
+    }
+
+    #competencias .servicos__aba[aria-selected="false"]:hover .servicos__aba-titulo {
+        color: #0b0b0b;
+    }
+}
+
+/* Tablet e celular: as quatro opções lado a lado (duas por linha no celular),
+   com número e nome, separadas por linhas finas */
+@media (max-width: 960px) {
+    #competencias .servicos__abas {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        padding: 0;
+        border: 0;
+        border-top: 1px solid #dcdcdc;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    #competencias .servicos__aba {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 6px;
+        min-height: 0;
+        padding: 16px 14px 15px 18px;
+        color: #0b0b0b;
+        text-align: left;
+    }
+
+    #competencias .servicos__aba + .servicos__aba {
+        border-left: 1px solid #dcdcdc;
+    }
+
+    #competencias .servicos__aba .servicos__aba-num {
+        display: block;
+        padding-top: 0;
+        font-size: 0.75rem;
+    }
+
+    #competencias .servicos__aba .servicos__aba-titulo {
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.25;
+    }
+
+    #competencias .servicos__aba::before {
+        display: block;
+        top: -1px;
+        bottom: -1px;
+        left: -1px;
+        width: 3px;
+    }
+
+    #competencias .servicos__aba[aria-selected="true"] {
+        color: #0b0b0b;
+    }
+}
+
+@media (max-width: 600px) {
+    #competencias .servicos__abas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 1fr; /* as quatro opções com a mesma altura, mesmo quando um nome quebra a linha */
+        align-items: stretch;
+    }
+
+    #competencias .servicos__aba + .servicos__aba {
+        border-left: 0;
+    }
+
+    #competencias .servicos__aba:nth-child(even) {
+        border-left: 1px solid #dcdcdc;
     }
 }
 
