@@ -4,59 +4,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currículo | Gabriel Santos</title>
+    <title>Currículo | Gabriel Moreira</title>
+    <meta name="description"
+        content="Gabriel Moreira, desenvolvedor web freelancer. Sites, landing pages, lojas e sistemas web responsivos para pequenos negócios.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="style.css">
+    <!-- Esconde o nome até a animação de digitação começar (evita o nome piscar) -->
+    <script>
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('vai-digitar');
+    </script>
 </head>
 
 <body>
+    <header class="topo">
+        <nav class="navegacao" aria-label="Navegação principal">
+            <div class="links-navegacao" id="menu-links">
+                <a href="#sobre-mim">Sobre</a>
+                <a href="#competencias">Competências</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#contato">Contato</a>
+                <a class="contato-navegacao" href="https://wa.me/5564996762701" target="_blank"
+                    rel="noopener noreferrer"><svg class="contato-navegacao__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                            </svg><span class="sr-only">WhatsApp </span>(64) 99676-2701<span class="sr-only"> (abre em nova aba)</span></a>
+            </div>
+        </nav>
+    </header>
+
     <main>
         <section class="area-cabeçalho">
-            <nav class="navegacao" aria-label="Navegação principal">
-                <a class="marca-navegacao" href="#inicio" aria-label="Início">GM<span>.</span></a>
-                <div class="links-navegacao">
-                    <a href="#sobre-mim">Sobre</a>
-                    <a href="#competencias">Competências</a>
-                    <a href="#trajetoria">Trajetória</a>
-                    <a href="#projetos">Projetos</a>
-                </div>
-                <a class="contato-navegacao">(+55) 64 99676-2701</a>
-            </nav>
 
             <div class="info-perfil">
-                <span class="rotulo-perfil">Meu Portfólio</span>
-                <h1 id="inicio">Gabriel Moreira<br class="quebra-titulo"> Martins Ferreira</h1>
-                <p class="cargo-perfil">Desenvolvedor Front-End</p>
-                <p class="resumo-perfil">
-                    Estudante de Análise e Desenvolvimento de Sistemas, dedicado a criar interfaces web
-                    responsivas e experiências digitais intuitivas.
-                </p>
-                <div class="acoes-perfil">
-                    <a class="botao-perfil botao-perfil--primario" href="#projetos">Conheça meus projetos <span aria-hidden="true"></span></a>
+                <div class="texto-perfil">
+                    <span class="simbolo-codigo" aria-hidden="true"><svg viewBox="0 0 48 32" focusable="false"><path d="M14 6 4 16l10 10M34 6l10 10-10 10M28 3l-8 26" /></svg></span>
+                    <h1 id="inicio">Gabriel Moreira<br class="quebra-titulo"> <span class="nome-sobrenome">Martins Ferreira</span><span class="cursor-nome" aria-hidden="true"></span></h1>
+                    <p class="cargo-perfil">Desenvolvedor Web</p>
+                    <p class="resumo-perfil">
+                        Desenvolvo sites, landing pages e sistemas web responsivos para pequenos negócios e
+                        profissionais autônomos que desejam fortalecer sua presença digital e conquistar mais clientes.
+                    </p>
+                    <div class="acoes-perfil">
+                        <a class="botao-perfil botao-perfil--destaque"
+                            href="https://wa.me/5564996762701?text=Ol%C3%A1%2C%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento."
+                            target="_blank" rel="noopener noreferrer">
+                            <svg class="botao-perfil__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                            </svg>
+                            Chamar no WhatsApp
+                            <span class="sr-only">(abre em nova aba)</span>
+                        </a>
+                    </div>
                 </div>
+
             </div>
         </section>
 
         <section class="area-sobre-mim" id="sobre-mim">
-            <h3>Sobre Mim</h3>
+            <h2>Sobre Mim</h2>
             <div class="info-sobre-mim">
                 <p>
-                    Desenvolvedor Front-End com Conhecimento complementar em Back-End, tenho conhecimento em:
-                    <strong>HTML5</strong>, <strong>CSS3</strong>, <strong>JavaScript</strong>, <strong>React</strong>.
-                    Busco encontrar uma oportunidade onde eu possa colocar meus conhecimentos em prática e
-                    continuar aprendendo e crescer profissionalmente.
+                    Sou desenvolvedor web freelancer e ajudo pequenos negócios e profissionais autônomos a fortalecer
+                    sua presença na internet por meio de sites, landing pages e sistemas sob medida.
                 </p>
 
                 <p>
-                    Minha paixão por video games foi o que me despertou o interesse pela programação.
-                    Passei anos do outro lado da tela, jogando e me perguntando como aqueles mundos,
-                    interfaces e sistemas eram construídos — e hoje uso essa mesma paixão como combustível
-                    para aprender e criar.
+                    Desenvolvo páginas responsivas, com visual profissional, navegação intuitiva e foco em apresentar
+                    seus serviços, valorizar sua marca e facilitar o contato com seus clientes.
                 </p>
 
                 <p>
-                    Ainda tenho muito pra aprender no mundo da programação, mais eu Tenho paixão pelo o que eu faço,
-                    estou disposto a entregar o meu melhor em cada projeto com
-                    disciplina e constância.
+                    Cada projeto é desenvolvido de acordo com as necessidades do seu negócio. Antes de começar,
+                    conversamos sobre suas ideias, definimos o que será desenvolvido, o prazo e o investimento.
                 </p>
             </div>
         </section>
@@ -64,109 +84,56 @@
         <section class="area-minhas-competencias" id="competencias">
             <h2>Minhas Competências</h2>
 
-            <div class="cards-competencias-grid">
-                <div class="card-competencia">
-                    <h3>HTML5</h3>
-                    <p>Marcação semântica, SEO e acessibilidade (WCAG) aplicados na estrutura das páginas</p>
-                </div>
+            <p class="intro-competencias">Tudo o que o seu site precisa para apresentar o seu negócio e trazer clientes.</p>
 
-                <div class="card-competencia">
-                    <h3>CSS3</h3>
-                    <p>Flexbox, Grid, animações e design responsivo com foco em performance visual</p>
-                </div>
+            <ul class="lista-beneficios">
+                <li class="beneficio">
+                    <div class="beneficio__visual" aria-hidden="true"><div class="mk-celular"><i class="mk-celular__notch"></i><div class="mk-celular__tela"><i class="mk-bloco"></i><i class="mk-linha mk-linha--forte" style="width:80%"></i><i class="mk-linha" style="width:95%"></i><i class="mk-linha" style="width:70%"></i><i class="mk-botao">Chamar no WhatsApp</i></div></div></div>
+                    <h3>Funciona no celular</h3>
+                    <p>Seu site fica bonito e fácil de usar no celular, no tablet e no computador.</p>
+                </li>
+                <li class="beneficio">
+                    <div class="beneficio__visual" aria-hidden="true"><div class="mk-chat"><span class="mk-balao">Oi! Vi seu site e quero fazer um orçamento.</span><span class="mk-balao mk-balao--eu">Claro! Me conta o que você precisa.</span><span class="mk-digitando"><i></i><i></i><i></i></span></div></div>
+                    <h3>Botão do WhatsApp</h3>
+                    <p>O cliente fala com você em um toque, direto da página.</p>
+                </li>
+                <li class="beneficio">
+                    <div class="beneficio__visual" aria-hidden="true"><div class="mk-busca"><div class="mk-busca__campo"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="M16 16l4 4" /></svg>confeitaria perto de mim</div><div class="mk-resultado"><span class="mk-resultado__url">seunegocio.com.br</span><span class="mk-resultado__titulo">Seu Negócio | Bolos e doces</span><i class="mk-linha" style="width:92%"></i><i class="mk-linha" style="width:64%"></i></div></div></div>
+                    <h3>Pronto para o Google</h3>
+                    <p>Títulos, descrições e estrutura organizados para ajudar o seu negócio a ser encontrado.</p>
+                </li>
+                <li class="beneficio">
+                    <div class="beneficio__visual" aria-hidden="true"><div class="mk-janela"><div class="mk-janela__barra"><i></i><i></i><i></i></div><i class="mk-progresso"></i><div class="mk-janela__corpo"><i class="mk-linha mk-linha--forte" style="width:55%"></i><i class="mk-linha" style="width:85%"></i><i class="mk-linha" style="width:70%"></i><span class="mk-selo">Página carregada</span></div></div></div>
+                    <h3>Site rápido</h3>
+                    <p>Imagens otimizadas e código leve para a página abrir rápido, mesmo no 4G.</p>
+                </li>
+                <li class="beneficio">
+                    <div class="beneficio__visual" aria-hidden="true"><div class="mk-janela"><div class="mk-janela__barra"><i></i><i></i><i></i><span class="mk-endereco"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" /><path d="M9 11V8a3 3 0 0 1 6 0v3" /></svg>seunegocio.com.br</span></div><div class="mk-janela__corpo mk-janela__corpo--centro"><span class="mk-no-ar"><i></i>No ar</span></div></div></div>
+                    <h3>Publicação na internet</h3>
+                    <p>Eu coloco o site no ar e te entrego o link funcionando.</p>
+                </li>
+                <li class="beneficio">
+                    <div class="beneficio__visual" aria-hidden="true"><div class="mk-modulos"><span>Cardápio</span><span>Catálogo</span><span>Login</span><span>Financeiro</span></div></div>
+                    <h3>Recursos sob medida</h3>
+                    <p>Cardápio, catálogo de produtos, formulários, login ou controle financeiro, conforme o seu negócio precisa.</p>
+                </li>
+            </ul>
 
-                <div class="card-competencia">
-                    <h3>JavaScript</h3>
-                    <p>ES6+, manipulação de DOM, assincronismo e consumo de APIs</p>
-                </div>
-
-                <div class="card-competencia">
-                    <h3>React</h3>
-                    <p>Componentização, hooks (useState, useEffect), gerenciamento de estado e integração com APIs</p>
-                </div>
-
-                <div class="card-competencia">
-                    <h3>Node.js</h3>
-                    <p>Desenvolvimento de APIs REST com Express, autenticação e integração com bancos de dados</p>
-                </div>
-
-                <div class="card-competencia">
-                    <h3>TypeScript</h3>
-                    <p>TypeScript — tipagem básica de variáveis, funções e props de componentes React</p>
-                </div>
-
-                <div class="card-competencia">
-                    <h3>Git e GitHub</h3>
-                    <p>Controle de versão, fluxo de branches, pull requests e trabalho colaborativo em times</p>
-                </div>
-
-                <div class="card-competencia">
-                    <h3>SQL</h3>
-                    <p>SQL — consultas simples (SELECT, WHERE, JOIN básico) para manipulação de dados</p>
-                </div>
-
-                <div class="card-competencia">
-                    <h3>API REST</h3>
-                    <p>Criação e consumo de APIs RESTful, incluindo autenticação, rotas e integração com front-end</p>
-                </div>
-
-                <div class="card-competencia">
-                    <h3>PLpgSQL</h3>
-                    <p>Procedural Language for PostgreSQL — criação de funções, triggers e procedimentos armazenados para manipulação avançada de dados</p>
-                </div>
-
-                <div class="card-competencia">
-                    <h3>Responsividade</h3>
-                    <p>Design mobile-first, media queries e testes em múltiplos dispositivos e resoluções</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="area-trajetoria" id="trajetoria">
-            <h3>Minha Trajetória</h3>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marcador"></div>
-                    <div class="timeline-conteudo">
-                        <span class="timeline-data">Início</span>
-                        <h4>Descobrindo a Programação</h4>
-                        <p>A paixão por video games despertou a curiosidade sobre como sistemas e interfaces são
-                            construídos. Comecei a estudar lógica de programação e desenvolvimento web por conta
-                            própria.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marcador"></div>
-                    <div class="timeline-conteudo">
-                        <span class="timeline-data">Em andamento</span>
-                        <h4>Análise e Desenvolvimento de Sistemas</h4>
-                        <p>Iniciei o curso superior de ADS, aprofundando conhecimentos técnicos e me especializando em
-                            desenvolvimento Front-End, com conhecimento complementar em Back-End.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marcador"></div>
-                    <div class="timeline-conteudo">
-                        <span class="timeline-data">Prática</span>
-                        <h4>Construindo Projetos Reais</h4>
-                        <p>Apliquei o conhecimento em projetos práticos — como uma plataforma de busca de jogos, uma
-                            landing page para confeitaria e um app financeiro completo — para consolidar habilidades em
-                            React, JavaScript e design responsivo.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marcador timeline-marcador--atual"></div>
-                    <div class="timeline-conteudo">
-                        <span class="timeline-data">Agora</span>
-                        <h4>Buscando Minha Primeira Oportunidade</h4>
-                        <p>Em busca de uma vaga onde eu possa colocar meus conhecimentos em prática, contribuir com um
-                            time e continuar evoluindo como desenvolvedor.</p>
-                    </div>
-                </div>
+            <div class="tecnologias-uso">
+                <span class="tecnologias-uso__rotulo">Tecnologias que uso</span>
+                <ul class="lista-tecnologias">
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>JavaScript</li>
+                    <li>React</li>
+                    <li>TypeScript</li>
+                    <li>Node.js</li>
+                    <li>API REST</li>
+                    <li>SQL</li>
+                    <li>PL/pgSQL</li>
+                    <li>Supabase</li>
+                    <li>Git e GitHub</li>
+                </ul>
             </div>
         </section>
 
@@ -175,11 +142,27 @@
 
             <div class="cards-projetos-grid"></div>
 
-            <div class="area-dots">
-                <div class="dot ativo"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
+            <div class="area-dots"></div>
+        </section>
+
+        <section class="area-contato" id="contato">
+            <div class="card-contato">
+                <div class="texto-contato">
+                    <span class="rotulo-perfil">Contato</span>
+                    <h2>Tem um projeto em mente?</h2>
+                    <p>
+                        Me chama no WhatsApp ou por <span class="sem-quebra">e-mail</span>. Conversamos sobre a sua
+                        ideia e combinamos escopo, prazo
+                        e valor antes de começar.
+                    </p>
+                </div>
+                <div class="acoes-contato">
+                    <a class="botao-perfil botao-perfil--destaque"
+                        href="https://wa.me/5564996762701?text=Ol%C3%A1%2C%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento."
+                        target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+                    <a class="botao-perfil botao-perfil--email"
+                        href="mailto:gabrielooopi98@gmail.com">gabrielooopi98@gmail.com</a>
+                </div>
             </div>
         </section>
     </main>
@@ -190,7 +173,8 @@
 
                 <div class="coluna-footer coluna-footer--marca">
                     <h4>Gabriel Moreira Martins Ferreira</h4>
-                    <p>Desenvolvedor front-end focado em criar interfaces limpas, acessíveis e responsivas.</p>
+                    <p>Desenvolvedor web freelancer. Sites, landing pages e sistemas limpos, acessíveis e
+                        responsivos.</p>
                 </div>
 
                 <div class="coluna-footer">
@@ -199,26 +183,44 @@
                         <li><a href="#sobre-mim">Sobre mim</a></li>
                         <li><a href="#competencias">Competências</a></li>
                         <li><a href="#projetos">Projetos</a></li>
+                        <li><a href="#contato">Contato</a></li>
                     </ul>
                 </div>
 
                 <div class="coluna-footer">
                     <h4>Contato</h4>
                     <ul class="lista-footer">
-                        <li><a href="mailto:seuemail@exemplo.com">gabrielooopi98@exemplo.com</a></li>
+                        <li><a href="https://wa.me/5564996762701" target="_blank" rel="noopener noreferrer">WhatsApp
+                                (64) 99676-2701</a></li>
+                        <li><a href="mailto:gabrielooopi98@gmail.com">gabrielooopi98@gmail.com</a></li>
+                        <li><a href="https://github.com/gabrielooopi98-max" target="_blank"
+                                rel="noopener noreferrer">github.com/gabrielooopi98-max</a></li>
                     </ul>
                 </div>
 
             </div>
 
             <div class="footer-copyright">
-                <p>&copy; <span id="ano-atual">2026</span> Meu Portifolio.</p>
+                <p>&copy; <span id="ano-atual">2026</span> Gabriel Moreira Martins Ferreira</p>
             </div>
         </section>
     </footer>
 
+    <a class="whats-flutuante"
+        href="https://wa.me/5564996762701?text=Ol%C3%A1%2C%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento."
+        target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+        </svg>
+        <span>WhatsApp</span>
+        <span class="sr-only">(abre em nova aba)</span>
+    </a>
+
     <script src="js/dados-projetos.js"></script>
     <script src="js/card-projetos.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/codigo-banner.js"></script>
 
 </body>
 
