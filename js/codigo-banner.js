@@ -1,14 +1,11 @@
 // BANNER: TELÃO DE CÓDIGO À DIREITA + DESENHOS À ESQUERDA
-// À direita, uma tela de editor em perspectiva com um código fictício rolando devagar.
-// À esquerda, nos espaços vazios em volta do texto: listras, uma barra amarela,
-// uma linha de circuito, números binários e uma moldura com ×.
-// Tudo decorativo (escondido de leitores de tela). Quem pediu menos movimento
-// vê tudo parado.
+// À direita, uma tela de editor em perspectiva com um código fictício (parado).
+// À esquerda, nos espaços vazios em volta do texto: listras, cantoneiras,
+// cruzinha, grade de pontos, régua, linhas de circuito e números binários.
+// Tudo decorativo (escondido de leitores de tela) e sem animação.
 (function () {
     const banner = document.querySelector('.area-cabeçalho');
     if (!banner) return;
-
-    const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Código fictício (agenda de uma barbearia), só para ilustrar
     const CODIGO = `import { salvarAgendamento } from './api.js';
@@ -117,9 +114,7 @@ renderizarServicos(servicos);
     const desenhos = criar('div', 'banner-desenhos');
     desenhos.setAttribute('aria-hidden', 'true');
 
-    ['listras', 'barra-amarela'].forEach((nome) => {
-        desenhos.append(criar('span', `banner-desenhos__${nome}`));
-    });
+    desenhos.append(criar('span', 'banner-desenhos__listras'));
 
     // Linha de circuito com binários embaixo dos botões
     const SVG = 'http://www.w3.org/2000/svg';
@@ -132,27 +127,12 @@ renderizarServicos(servicos);
         <path d="${CAMINHO}" />
         <circle class="banner-desenhos__ponta" cx="6" cy="26" r="5" />
         <circle class="banner-desenhos__ponta" cx="430" cy="26" r="5" />
-        <rect x="24" y="70" width="30" height="9" fill="#3e63dd" />
         <text x="240" y="96" class="banner-desenhos__binario">0010100010</text>
     `;
 
-    if (!menosMovimento) {
-        const ponto = document.createElementNS(SVG, 'circle');
-        ponto.setAttribute('r', '2.5');
-        ponto.setAttribute('class', 'banner-desenhos__pulso');
-        const movimento = document.createElementNS(SVG, 'animateMotion');
-        movimento.setAttribute('dur', '6s');
-        movimento.setAttribute('repeatCount', 'indefinite');
-        movimento.setAttribute('path', CAMINHO);
-        ponto.appendChild(movimento);
-        svg.appendChild(ponto);
-    }
 
-    const moldura = criar('span', 'banner-desenhos__moldura');
-    moldura.append(criar('span', 'banner-desenhos__x'));
-
-    // Detalhes nos cantos: cantoneiras em "L" e uma cruzinha
-    ['canto canto--cima', 'canto canto--baixo', 'mira'].forEach((nome) => {
+    // Detalhes: cantoneiras em "L", cruzinha, grade de pontos e régua
+    ['canto canto--cima', 'canto canto--baixo', 'mira', 'pontos', 'regua'].forEach((nome) => {
         desenhos.append(criar('span', nome.split(' ').map((c) => `banner-desenhos__${c}`).join(' ')));
     });
 
@@ -165,75 +145,8 @@ renderizarServicos(servicos);
         <path d="${CAMINHO_TRILHO}" />
         <circle class="banner-desenhos__ponta" cx="12" cy="6" r="5" />
     `;
-    if (!menosMovimento) {
-        const ponto = document.createElementNS(SVG, 'circle');
-        ponto.setAttribute('r', '2.5');
-        ponto.setAttribute('class', 'banner-desenhos__pulso');
-        const movimento = document.createElementNS(SVG, 'animateMotion');
-        movimento.setAttribute('dur', '7s');
-        movimento.setAttribute('repeatCount', 'indefinite');
-        movimento.setAttribute('path', CAMINHO_TRILHO);
-        ponto.appendChild(movimento);
-        trilho.appendChild(ponto);
-    }
 
-    desenhos.append(svg, moldura, trilho);
+    desenhos.append(svg, trilho);
 
     banner.prepend(telao, desenhos);
-})();
-
-// NOME DIGITADO: quando o site abre, o nome aparece letra por letra com o
-// cursor andando junto, como num editor de código. O espaço de cada letra já
-// fica reservado (só fica invisível), então nada pula na tela. Leitores de tela
-// leem o nome inteiro, e quem pediu menos movimento vê o nome pronto.
-(function () {
-    const titulo = document.getElementById('inicio');
-    const cursor = titulo && titulo.querySelector('.cursor-nome');
-    if (!cursor) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    titulo.setAttribute('aria-label', titulo.textContent.replace(/\s+/g, ' ').trim());
-
-    // Separa cada letra do nome num span próprio
-    const letras = [];
-    const percurso = document.createTreeWalker(titulo, NodeFilter.SHOW_TEXT);
-    const textos = [];
-    while (percurso.nextNode()) textos.push(percurso.currentNode);
-
-    textos.forEach(function (texto) {
-        if (!texto.textContent.trim()) return;
-        const pedacos = document.createDocumentFragment();
-        for (const caractere of texto.textContent) {
-            const letra = document.createElement('span');
-            letra.className = 'letra-nome';
-            letra.setAttribute('aria-hidden', 'true');
-            letra.textContent = caractere;
-            pedacos.appendChild(letra);
-            letras.push(letra);
-        }
-        texto.replaceWith(pedacos);
-    });
-
-    titulo.classList.add('nome-digitando');
-    letras[0].before(cursor);
-
-    let posicao = 0;
-    function proximaLetra() {
-        const letra = letras[posicao];
-        letra.classList.add('letra-nome--visivel');
-        letra.after(cursor);
-        posicao++;
-
-        if (posicao >= letras.length) {
-            titulo.classList.remove('nome-digitando');
-            titulo.classList.add('nome-digitado');
-            return;
-        }
-
-        // Pausa um pouco no fim de cada palavra
-        const pausa = letra.textContent === ' ' || !letra.nextElementSibling ? 160 : 55;
-        setTimeout(proximaLetra, pausa);
-    }
-
-    setTimeout(proximaLetra, 450);
 })();

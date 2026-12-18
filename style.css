@@ -1706,13 +1706,13 @@ footer {
 /* ========== PALETA PRETO + BRANCO ========== */
 
 :root {
-    --cor-primaria: #0a0a0a;
+    --cor-primaria: #0b0b0b;
     --cor-secundaria: #262626;
     --cor-texto: #171717;
-    --cor-texto-claro: #525252;
+    --cor-texto-claro: #4b4b4b;
     --cor-borda: #e5e5e5;
     --cor-hover: #000;
-    --cor-destaque: #0a0a0a;
+    --cor-destaque: #0b0b0b;
 }
 
 body {
@@ -1722,11 +1722,11 @@ body {
 }
 
 :focus-visible {
-    outline-color: #0a0a0a;
+    outline-color: #0b0b0b;
 }
 
 ::selection {
-    background: #0a0a0a;
+    background: #0b0b0b;
     color: #fff;
 }
 
@@ -1734,7 +1734,7 @@ body {
 .area-cabeçalho {
     background:
         radial-gradient(ellipse at 82% 30%, rgba(255, 255, 255, 0.07), transparent 32%),
-        #0a0a0a;
+        #0b0b0b;
 }
 
 .area-cabeçalho :focus-visible,
@@ -1786,13 +1786,13 @@ body {
 .botao-perfil--destaque {
     background: #fff;
     border-color: #fff;
-    color: #0a0a0a;
+    color: #0b0b0b;
 }
 
 .botao-perfil--destaque:hover {
     background: #d4d4d4;
     border-color: #d4d4d4;
-    color: #0a0a0a;
+    color: #0b0b0b;
 }
 
 /* Seções claras */
@@ -1801,24 +1801,24 @@ body {
 .area-meus-projetos h2 {
     background: none;
     -webkit-text-fill-color: currentColor;
-    color: #0a0a0a;
+    color: #0b0b0b;
 }
 
 .info-sobre-mim {
     background: #fff;
     border-color: #e5e5e5;
-    border-top-color: #0a0a0a;
+    border-top-color: #0b0b0b;
 }
 
 .info-sobre-mim strong {
-    background: #0a0a0a;
+    background: #0b0b0b;
     color: #fff;
 }
 
 .servicos-sobre li {
     background: #fafafa;
     border-color: #e5e5e5;
-    border-left-color: #0a0a0a;
+    border-left-color: #0b0b0b;
 }
 
 .card-competencia {
@@ -1827,7 +1827,7 @@ body {
 }
 
 .card-competencia::before {
-    background: #0a0a0a;
+    background: #0b0b0b;
 }
 
 .card-projeto {
@@ -1835,7 +1835,7 @@ body {
 }
 
 .btn-ver-projeto {
-    background: #0a0a0a;
+    background: #0b0b0b;
     box-shadow: none;
 }
 
@@ -1846,25 +1846,25 @@ body {
 
 .btn-github {
     background: #fff;
-    color: #0a0a0a;
-    border: 2px solid #0a0a0a;
+    color: #0b0b0b;
+    border: 2px solid #0b0b0b;
     box-shadow: none;
 }
 
 .btn-github:hover {
-    background: #0a0a0a;
+    background: #0b0b0b;
     color: #fff;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 .btn-expandir-card {
-    color: #0a0a0a;
+    color: #0b0b0b;
 }
 
 .btn-expandir-card:hover,
 .btn-expandir-card:focus-visible {
     background: #f5f5f5;
-    outline-color: #0a0a0a;
+    outline-color: #0b0b0b;
 }
 
 .pilula-linguagem {
@@ -1877,19 +1877,19 @@ body {
 }
 
 .dot.ativo {
-    background-color: #0a0a0a;
+    background-color: #0b0b0b;
 }
 
 /* Contato e rodapé pretos */
 .card-contato {
     background:
         radial-gradient(ellipse at 85% 20%, rgba(255, 255, 255, 0.07), transparent 40%),
-        #0a0a0a;
+        #0b0b0b;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
 }
 
 .area-footer {
-    background: #0a0a0a;
+    background: #0b0b0b;
     color: #e5e5e5;
 }
 
@@ -1937,7 +1937,7 @@ body {
 
 /* Fundo preto chapado, sem brilho */
 .area-cabeçalho {
-    background: #0a0a0a;
+    background: #0b0b0b;
     padding-bottom: clamp(72px, 9vw, 112px);
 }
 
@@ -2149,7 +2149,7 @@ html {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: #0a0a0a;
+    background: #0b0b0b;
     border-bottom: 1px solid transparent;
     transition: border-color 0.25s ease;
 }
@@ -2218,7 +2218,7 @@ html {
     border: 0;
     border-radius: 7px;
     background: #fff;
-    color: #0a0a0a;
+    color: #0b0b0b;
     font-size: 0.88rem;
     font-weight: 600;
     transition: background-color 0.2s ease;
@@ -2226,7 +2226,7 @@ html {
 
 .links-navegacao .contato-navegacao:hover {
     background: #d4d4d4;
-    color: #0a0a0a;
+    color: #0b0b0b;
 }
 
 /* Botão do menu: só aparece no celular */
@@ -2302,7 +2302,7 @@ html {
         align-items: stretch;
         gap: 0;
         padding: 8px 18px 20px;
-        background: #0a0a0a;
+        background: #0b0b0b;
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
@@ -2361,7 +2361,7 @@ html {
     min-height: 52px;
     padding: 0 20px 0 16px;
     border-radius: 999px;
-    background: #0a0a0a;
+    background: #0b0b0b;
     color: #fff;
     font-size: 0.95rem;
     font-weight: 600;
@@ -2392,7 +2392,7 @@ html {
 }
 
 .whats-flutuante:focus-visible {
-    outline: 3px solid #0a0a0a;
+    outline: 3px solid #0b0b0b;
     outline-offset: 3px;
 }
 
@@ -2525,14 +2525,14 @@ html {
     .card-competencia h3,
     .card-competencia:hover h3 {
         margin-bottom: 3px;
-        color: #0a0a0a;
+        color: #0b0b0b;
         font-size: 1rem;
         text-shadow: none;
     }
 
     .card-competencia p,
     .card-competencia:hover p {
-        color: #525252;
+        color: #4b4b4b;
         font-size: 0.86rem;
         line-height: 1.6;
         opacity: 1;
@@ -2785,7 +2785,6 @@ html {
     font-size: 13.5px;
     line-height: 1.85;
     white-space: pre;
-    animation: subir-codigo 70s linear infinite;
 }
 
 .editor__linha {
@@ -2835,16 +2834,6 @@ html {
     font-style: italic;
 }
 
-@keyframes subir-codigo {
-    from {
-        transform: translateY(0);
-    }
-
-    to {
-        transform: translateY(-25%);
-    }
-}
-
 /* ---------- Desenhos à esquerda (nos espaços vazios em volta do texto) ---------- */
 .banner-desenhos {
     position: absolute;
@@ -2871,7 +2860,7 @@ html {
     left: max(6px, calc(var(--inicio-texto) - 30px));
     width: 8px;
     height: 46px;
-    background: linear-gradient(180deg, #f5c518, rgba(245, 197, 24, 0));
+    background: linear-gradient(180deg, #f5f5f5, rgba(245, 245, 245, 0));
 }
 
 .banner-desenhos__circuito {
@@ -2889,7 +2878,7 @@ html {
 }
 
 .banner-desenhos__ponta {
-    fill: #0a0a0a;
+    fill: #0b0b0b;
     stroke: #5c5c5c;
     stroke-width: 1.5;
 }
@@ -2900,7 +2889,7 @@ html {
 
 .banner-desenhos__binario {
     text-anchor: middle;
-    fill: #e5484d;
+    fill: #f5f5f5;
     font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
     font-size: 13px;
     font-weight: 600;
@@ -2914,14 +2903,14 @@ html {
     width: 46px;
     height: 46px;
     background:
-        linear-gradient(#e5484d, #e5484d) top left / 12px 2px,
-        linear-gradient(#e5484d, #e5484d) top left / 2px 12px,
-        linear-gradient(#e5484d, #e5484d) top right / 12px 2px,
-        linear-gradient(#e5484d, #e5484d) top right / 2px 12px,
-        linear-gradient(#e5484d, #e5484d) bottom left / 12px 2px,
-        linear-gradient(#e5484d, #e5484d) bottom left / 2px 12px,
-        linear-gradient(#e5484d, #e5484d) bottom right / 12px 2px,
-        linear-gradient(#e5484d, #e5484d) bottom right / 2px 12px;
+        linear-gradient(#f5f5f5, #f5f5f5) top left / 12px 2px,
+        linear-gradient(#f5f5f5, #f5f5f5) top left / 2px 12px,
+        linear-gradient(#f5f5f5, #f5f5f5) top right / 12px 2px,
+        linear-gradient(#f5f5f5, #f5f5f5) top right / 2px 12px,
+        linear-gradient(#f5f5f5, #f5f5f5) bottom left / 12px 2px,
+        linear-gradient(#f5f5f5, #f5f5f5) bottom left / 2px 12px,
+        linear-gradient(#f5f5f5, #f5f5f5) bottom right / 12px 2px,
+        linear-gradient(#f5f5f5, #f5f5f5) bottom right / 2px 12px;
     background-repeat: no-repeat;
 }
 
@@ -3076,14 +3065,14 @@ html {
 .acoes-perfil .botao-perfil--destaque {
     border: 1px solid #fff;
     background: #fff;
-    color: #0a0a0a;
+    color: #0b0b0b;
     box-shadow: none;
 }
 
 .acoes-perfil .botao-perfil--destaque:hover {
     border-color: #e5e5e5;
     background: #e5e5e5;
-    color: #0a0a0a;
+    color: #0b0b0b;
     transform: translateY(-2px);
 }
 
@@ -3311,7 +3300,7 @@ html {
         backdrop-filter: blur(1.2px);
         -webkit-mask-image: none;
         mask-image: none;
-        background: linear-gradient(180deg, rgba(10, 10, 10, 0.2) 0%, rgba(10, 10, 10, 0.5) 35%, rgba(10, 10, 10, 0.72) 62%, rgba(10, 10, 10, 0.3) 100%);
+        background: linear-gradient(180deg, rgba(11, 11, 11, 0.2) 0%, rgba(11, 11, 11, 0.5) 35%, rgba(11, 11, 11, 0.72) 62%, rgba(11, 11, 11, 0.3) 100%);
     }
 
     /* Texto com leve sombra para se destacar do código */
@@ -3399,7 +3388,7 @@ html {
 
     /* Telão mais escuro no centro (atrás do texto) e mais visível nas bordas */
     .codigo-fundo__desfoque {
-        background: radial-gradient(ellipse 85% 48% at 50% 54%, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.72) 55%, rgba(10, 10, 10, 0.18) 100%);
+        background: radial-gradient(ellipse 85% 48% at 50% 54%, rgba(11, 11, 11, 0.9) 0%, rgba(11, 11, 11, 0.72) 55%, rgba(11, 11, 11, 0.18) 100%);
     }
 
     .editor {
@@ -3765,7 +3754,7 @@ select {
 .area-sobre-mim .info-sobre-mim > p {
     grid-column: 2;
     margin: 0;
-    color: #525252;
+    color: #4b4b4b;
     font-size: 1.06rem;
     line-height: 1.75;
 }
@@ -3776,8 +3765,8 @@ select {
     margin: 0;
     padding: 0 0 0 26px;
     border: 0;
-    border-left: 3px solid #0a0a0a;
-    color: #0a0a0a;
+    border-left: 3px solid #0b0b0b;
+    color: #0b0b0b;
     font-size: clamp(1.35rem, 2.1vw, 1.75rem);
     font-weight: 500;
     line-height: 1.45;
@@ -3800,7 +3789,7 @@ select {
 }
 
 .area-sobre-mim .servicos-sobre li:hover {
-    border-color: #0a0a0a;
+    border-color: #0b0b0b;
     transform: translateY(-3px);
 }
 
@@ -3811,7 +3800,7 @@ select {
     height: 46px;
     margin-bottom: 18px;
     border-radius: 12px;
-    background: #0a0a0a;
+    background: #0b0b0b;
     color: #fff;
 }
 
@@ -3827,7 +3816,7 @@ select {
 
 .area-sobre-mim .servicos-sobre h3 {
     margin-bottom: 8px;
-    color: #0a0a0a;
+    color: #0b0b0b;
     font-size: 1.12rem;
 }
 
@@ -3961,7 +3950,7 @@ h3 {
 .area-sobre-mim .servicos-sobre {
     display: block;
     margin-top: 56px;
-    border-top: 2px solid #0a0a0a;
+    border-top: 2px solid #0b0b0b;
 }
 
 .area-sobre-mim .servicos-sobre li,
@@ -3985,7 +3974,7 @@ h3 {
 
 .area-sobre-mim .servicos-sobre h3 {
     margin: 0;
-    color: #0a0a0a;
+    color: #0b0b0b;
     font-size: clamp(1.2rem, 1.8vw, 1.5rem);
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -3993,7 +3982,7 @@ h3 {
 
 .area-sobre-mim .info-sobre-mim .servicos-sobre p {
     margin: 0;
-    color: #525252;
+    color: #4b4b4b;
     font-size: 1rem;
     line-height: 1.65;
 }
@@ -4060,7 +4049,7 @@ h3 {
     margin: 0 0 40px;
     padding: 0;
     border: 0;
-    color: #0a0a0a;
+    color: #0b0b0b;
     font-size: clamp(1.6rem, 3vw, 2.35rem);
     font-weight: 500;
     line-height: 1.3;
@@ -4079,7 +4068,7 @@ h3 {
 .area-sobre-mim .info-sobre-mim > p:nth-child(2),
 .area-sobre-mim .info-sobre-mim > p:nth-child(3) {
     margin: 0;
-    color: #525252;
+    color: #4b4b4b;
     font-size: 1.05rem;
     line-height: 1.75;
 }
@@ -4101,7 +4090,7 @@ h3 {
     display: block;
     padding: 22px 0 0;
     border: 0;
-    border-top: 2px solid #0a0a0a;
+    border-top: 2px solid #0b0b0b;
     border-radius: 0;
     background: none;
     transform: none;
@@ -4109,7 +4098,7 @@ h3 {
 
 .area-sobre-mim .servicos-sobre h3 {
     margin: 0 0 10px;
-    color: #0a0a0a;
+    color: #0b0b0b;
     font-size: 1.2rem;
     font-weight: 600;
     letter-spacing: -0.015em;
@@ -4117,7 +4106,7 @@ h3 {
 
 .area-sobre-mim .info-sobre-mim .servicos-sobre p {
     margin: 0;
-    color: #525252;
+    color: #4b4b4b;
     font-size: 0.98rem;
     line-height: 1.65;
 }
@@ -4190,21 +4179,21 @@ h3 {
     margin: 0 auto;
     padding: clamp(48px, 6vw, 72px) clamp(28px, 6vw, 80px);
     background:
-        linear-gradient(#0a0a0a, #0a0a0a) top left / var(--canto) 2px no-repeat,
-        linear-gradient(#0a0a0a, #0a0a0a) top left / 2px var(--canto) no-repeat,
-        linear-gradient(#0a0a0a, #0a0a0a) top right / var(--canto) 2px no-repeat,
-        linear-gradient(#0a0a0a, #0a0a0a) top right / 2px var(--canto) no-repeat,
-        linear-gradient(#0a0a0a, #0a0a0a) bottom left / var(--canto) 2px no-repeat,
-        linear-gradient(#0a0a0a, #0a0a0a) bottom left / 2px var(--canto) no-repeat,
-        linear-gradient(#0a0a0a, #0a0a0a) bottom right / var(--canto) 2px no-repeat,
-        linear-gradient(#0a0a0a, #0a0a0a) bottom right / 2px var(--canto) no-repeat;
+        linear-gradient(#0b0b0b, #0b0b0b) top left / var(--canto) 2px no-repeat,
+        linear-gradient(#0b0b0b, #0b0b0b) top left / 2px var(--canto) no-repeat,
+        linear-gradient(#0b0b0b, #0b0b0b) top right / var(--canto) 2px no-repeat,
+        linear-gradient(#0b0b0b, #0b0b0b) top right / 2px var(--canto) no-repeat,
+        linear-gradient(#0b0b0b, #0b0b0b) bottom left / var(--canto) 2px no-repeat,
+        linear-gradient(#0b0b0b, #0b0b0b) bottom left / 2px var(--canto) no-repeat,
+        linear-gradient(#0b0b0b, #0b0b0b) bottom right / var(--canto) 2px no-repeat,
+        linear-gradient(#0b0b0b, #0b0b0b) bottom right / 2px var(--canto) no-repeat;
 }
 
 .area-sobre-mim .info-sobre-mim > p:first-child {
     grid-column: 1 / -1;
     max-width: 34ch;
     margin: 0 auto;
-    color: #0a0a0a;
+    color: #0b0b0b;
     font-size: clamp(1.4rem, 2.6vw, 2.05rem);
     font-weight: 500;
     line-height: 1.35;
@@ -4223,14 +4212,14 @@ h3 {
     height: 3px;
     margin: clamp(32px, 4vw, 44px) 0;
     border-radius: 2px;
-    background: #0a0a0a;
+    background: #0b0b0b;
 }
 
 .area-sobre-mim .info-sobre-mim > p:nth-child(2),
 .area-sobre-mim .info-sobre-mim > p:nth-child(3) {
     grid-row: 3;
     margin: 0;
-    color: #525252;
+    color: #4b4b4b;
     font-size: 1.05rem;
     line-height: 1.75;
 }
@@ -4298,7 +4287,7 @@ h3 {
 .intro-competencias {
     max-width: 52ch;
     margin: 18px auto 0;
-    color: #525252;
+    color: #4b4b4b;
     font-size: 1.06rem;
     line-height: 1.7;
     text-align: center;
@@ -4340,7 +4329,7 @@ h3 {
     border: 1px solid transparent;
     border-radius: 16px;
     background: transparent;
-    color: #0a0a0a;
+    color: #0b0b0b;
     font: inherit;
     text-align: left;
     cursor: pointer;
@@ -4380,7 +4369,7 @@ h3 {
     left: 0;
     width: 3px;
     border-radius: 0 3px 3px 0;
-    background: #0a0a0a;
+    background: #0b0b0b;
     transform: scaleY(0);
     transition: transform 0.3s ease;
 }
@@ -4396,11 +4385,11 @@ h3 {
 }
 
 .servicos__aba[aria-selected="true"] .servicos__aba-num {
-    color: #0a0a0a;
+    color: #0b0b0b;
 }
 
 .servicos__aba:focus-visible {
-    outline: 2px solid #0a0a0a;
+    outline: 2px solid #0b0b0b;
     outline-offset: 2px;
 }
 
@@ -4414,8 +4403,8 @@ h3 {
 .servicos__nota {
     margin: 20px 0 0;
     padding: 18px 20px 18px 22px;
-    border-left: 2px solid #0a0a0a;
-    color: #525252;
+    border-left: 2px solid #0b0b0b;
+    color: #4b4b4b;
     font-size: 0.95rem;
     line-height: 1.6;
 }
@@ -4423,7 +4412,7 @@ h3 {
 .servicos__nota strong {
     display: block;
     margin-bottom: 2px;
-    color: #0a0a0a;
+    color: #0b0b0b;
     font-weight: 700;
 }
 
@@ -4471,7 +4460,7 @@ h3 {
 
 .servico-painel h3 {
     margin: 0;
-    color: #0a0a0a;
+    color: #0b0b0b;
     font-size: 1.55rem;
     font-weight: 700;
     line-height: 1.2;
@@ -4480,7 +4469,7 @@ h3 {
 
 .servico-painel__texto {
     margin: 10px 0 0;
-    color: #525252;
+    color: #4b4b4b;
     font-size: 1.04rem;
     line-height: 1.7;
 }
@@ -4497,7 +4486,7 @@ h3 {
 .servico-painel__rotulo {
     display: block;
     margin-bottom: 14px;
-    color: #0a0a0a;
+    color: #0b0b0b;
     font-size: 0.74rem;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -4529,7 +4518,7 @@ h3 {
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #0a0a0a;
+    background: #0b0b0b;
 }
 
 .servico-painel__lista li::after {
@@ -4546,7 +4535,7 @@ h3 {
 
 .servico-painel__ideal {
     margin: 0;
-    color: #525252;
+    color: #4b4b4b;
     font-size: 0.96rem;
     line-height: 1.65;
 }
@@ -4554,7 +4543,7 @@ h3 {
 .servico-painel__prova {
     display: inline-block;
     margin-top: 14px;
-    color: #0a0a0a;
+    color: #0b0b0b;
     font-size: 0.93rem;
     font-weight: 600;
     line-height: 1.5;
@@ -4576,7 +4565,7 @@ h3 {
     margin-top: 30px;
     padding: 0 24px;
     border-radius: 10px;
-    background: #0a0a0a;
+    background: #0b0b0b;
     color: #fff;
     font-size: 0.98rem;
     font-weight: 600;
@@ -4597,343 +4586,8 @@ h3 {
 
 .servico-painel__botao:focus-visible,
 .servico-painel__prova:focus-visible {
-    outline: 2px solid #0a0a0a;
+    outline: 2px solid #0b0b0b;
     outline-offset: 3px;
-}
-
-/* ---------- Ilustrações dos painéis ---------- */
-.servico-painel__palco i,
-.servico-painel__palco b,
-.servico-painel__palco em {
-    display: block;
-}
-
-.mk-traco {
-    height: 8px;
-    border-radius: 4px;
-    background: #e3e3e3;
-}
-
-.mk-traco--forte {
-    height: 10px;
-    background: #1a1a1a;
-}
-
-/* Janela de navegador presa na base do palco */
-.mk-navegador {
-    position: absolute;
-    top: 40px;
-    right: 11%;
-    bottom: -1px;
-    left: 11%;
-    overflow: hidden;
-    border: 1px solid #e0e0e0;
-    border-bottom: 0;
-    border-radius: 12px 12px 0 0;
-    background: #fff;
-    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.4);
-}
-
-.mk-navegador__barra {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    height: 30px;
-    padding: 0 12px;
-    border-bottom: 1px solid #efefef;
-    background: #fafafa;
-}
-
-.mk-navegador__barra i {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #d9d9d9;
-}
-
-.mk-navegador__barra span {
-    flex: 1;
-    max-width: 40%;
-    height: 14px;
-    margin: 0 auto;
-    border-radius: 7px;
-    background: #efefef;
-}
-
-/* 01: site institucional */
-.mk-site {
-    padding: 16px 20px;
-}
-
-.mk-site__menu {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.mk-site__menu b {
-    width: 18px;
-    height: 18px;
-    margin-right: auto;
-    border-radius: 5px;
-    background: #0a0a0a;
-}
-
-.mk-site__menu i {
-    width: 28px;
-    height: 6px;
-    border-radius: 3px;
-    background: #dedede;
-}
-
-.mk-site__menu em {
-    width: 54px;
-    height: 20px;
-    margin-left: 4px;
-    border-radius: 6px;
-    background: #0a0a0a;
-}
-
-.mk-site__destaque {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 18px;
-    align-items: center;
-    margin-top: 22px;
-}
-
-.mk-site__texto {
-    display: grid;
-    gap: 9px;
-}
-
-.mk-site__botao {
-    width: 84px;
-    height: 22px;
-    margin-top: 6px;
-    border-radius: 6px;
-    background: #0a0a0a;
-}
-
-.mk-site__imagem {
-    height: 112px;
-    border-radius: 10px;
-    background:
-        radial-gradient(circle at 72% 30%, #fff 0 12px, transparent 13px),
-        linear-gradient(165deg, #d6d6d6, #9a9a9a);
-}
-
-.mk-site__cartoes {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.mk-site__cartoes i {
-    height: 52px;
-    border-radius: 8px;
-    background: #f2f2f2;
-}
-
-/* 02: landing page no celular */
-.mk-aparelho {
-    position: absolute;
-    bottom: -64px;
-    left: 50%;
-    width: 168px;
-    height: 330px;
-    margin-left: -84px;
-    padding: 9px;
-    border: 1px solid #d6d6d6;
-    border-radius: 30px;
-    background: #fff;
-    box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.42);
-}
-
-.mk-aparelho__notch {
-    width: 44px;
-    height: 6px;
-    margin: 2px auto 10px;
-    border-radius: 3px;
-    background: #e2e2e2;
-}
-
-.mk-aparelho__tela {
-    display: grid;
-    gap: 8px;
-    padding: 0 5px;
-}
-
-.mk-aparelho__capa {
-    height: 66px;
-    margin-bottom: 4px;
-    border-radius: 12px;
-    background: linear-gradient(160deg, #2a2a2a, #0a0a0a);
-}
-
-.mk-aparelho__botao {
-    margin-top: 6px;
-    padding: 9px 0;
-    border-radius: 999px;
-    background: #0a0a0a;
-    color: #fff;
-    font-size: 0.62rem;
-    font-weight: 600;
-    text-align: center;
-}
-
-.mk-campo {
-    height: 20px;
-    border: 1px solid #e5e5e5;
-    border-radius: 6px;
-}
-
-/* Aviso de contato chegando, ao lado do celular */
-.mk-aviso {
-    position: absolute;
-    top: 64px;
-    left: max(14px, calc(50% - 228px));
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 9px 14px 9px 9px;
-    border: 1px solid #e5e5e5;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.38);
-    white-space: nowrap;
-}
-
-.mk-aviso i {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background:
-        linear-gradient(#fff, #fff) 50% 50% / 10px 2px no-repeat,
-        linear-gradient(#fff, #fff) 50% 50% / 2px 10px no-repeat,
-        #0a0a0a;
-}
-
-.mk-aviso span {
-    color: #737373;
-    font-size: 0.66rem;
-    line-height: 1.35;
-}
-
-.mk-aviso b {
-    color: #0a0a0a;
-    font-size: 0.75rem;
-    font-weight: 700;
-}
-
-/* 03: painel de sistema */
-.mk-navegador--painel {
-    top: 36px;
-    right: 9%;
-    left: 9%;
-}
-
-.mk-painel {
-    display: flex;
-    height: 100%;
-}
-
-.mk-painel__lado {
-    display: flex;
-    flex: 0 0 54px;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    padding-top: 16px;
-    background: #0a0a0a;
-}
-
-.mk-painel__lado b {
-    width: 20px;
-    height: 20px;
-    margin-bottom: 8px;
-    border-radius: 6px;
-    background: #fff;
-}
-
-.mk-painel__lado i {
-    width: 26px;
-    height: 6px;
-    border-radius: 3px;
-    background: #3a3a3a;
-}
-
-.mk-painel__lado i.ativo {
-    background: #fff;
-}
-
-.mk-painel__conteudo {
-    flex: 1;
-    min-width: 0;
-    padding: 16px;
-}
-
-.mk-painel__numeros {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-}
-
-.mk-painel__numeros span {
-    display: grid;
-    gap: 8px;
-    padding: 11px;
-    border: 1px solid #ededed;
-    border-radius: 8px;
-}
-
-.mk-painel__numeros i {
-    width: 64%;
-    height: 5px;
-    border-radius: 3px;
-    background: #e0e0e0;
-}
-
-.mk-painel__numeros b {
-    width: 46%;
-    height: 10px;
-    border-radius: 3px;
-    background: #1a1a1a;
-}
-
-.mk-painel__grafico {
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
-    height: 96px;
-    margin-top: 14px;
-    padding: 10px 10px 0;
-    border: 1px solid #ededed;
-    border-bottom: 0;
-    border-radius: 8px 8px 0 0;
-}
-
-.mk-painel__grafico i {
-    flex: 1;
-    border-radius: 3px 3px 0 0;
-    background: #e3e3e3;
-}
-
-.mk-painel__grafico i.ativo {
-    background: #0a0a0a;
-}
-
-.mk-painel__linhas {
-    display: grid;
-    gap: 7px;
-    padding-top: 12px;
-}
-
-.mk-painel__linhas i {
-    height: 16px;
-    border-radius: 5px;
-    background: #f3f3f3;
 }
 
 /* ---------- Como funciona ---------- */
@@ -4944,7 +4598,7 @@ h3 {
 
 .processo__titulo {
     margin: 0 0 28px;
-    color: #0a0a0a;
+    color: #0b0b0b;
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -4990,7 +4644,7 @@ h3 {
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: #0a0a0a;
+    background: #0b0b0b;
     color: #fff;
     font-size: 0.72rem;
     font-weight: 600;
@@ -5000,14 +4654,14 @@ h3 {
 .processo__passo strong {
     display: block;
     margin-top: 14px;
-    color: #0a0a0a;
+    color: #0b0b0b;
     font-size: 1.08rem;
     font-weight: 700;
 }
 
 .processo__passo p {
     margin: 6px 0 0;
-    color: #525252;
+    color: #4b4b4b;
     font-size: 0.95rem;
     line-height: 1.6;
 }
@@ -5027,7 +4681,7 @@ h3 {
 }
 
 .tecnologias-uso__rotulo {
-    color: #0a0a0a;
+    color: #0b0b0b;
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -5080,7 +4734,7 @@ h3 {
         gap: 14px;
     }
 
-    /* Abas viram 3 botões lado a lado, a nota vai para baixo do painel */
+    /* Abas viram botões lado a lado, a nota vai para baixo do painel */
     .servicos__lado {
         display: contents;
     }
@@ -5129,7 +4783,7 @@ h3 {
     }
 
     .servicos__aba[aria-selected="true"] {
-        background: #0a0a0a;
+        background: #0b0b0b;
         color: #fff;
         box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.5);
     }
@@ -5197,87 +4851,6 @@ h3 {
         padding: 0 16px;
     }
 
-    /* Ilustrações menores */
-    .mk-navegador {
-        top: 26px;
-        right: 7%;
-        left: 7%;
-    }
-
-    .mk-navegador--painel {
-        top: 24px;
-        right: 6%;
-        left: 6%;
-    }
-
-    .mk-navegador__barra {
-        height: 24px;
-    }
-
-    .mk-site {
-        padding: 12px 14px;
-    }
-
-    .mk-site__menu em {
-        display: none;
-    }
-
-    .mk-site__destaque {
-        gap: 12px;
-        margin-top: 14px;
-    }
-
-    .mk-site__texto {
-        gap: 7px;
-    }
-
-    .mk-site__imagem {
-        height: 76px;
-    }
-
-    .mk-site__cartoes i {
-        height: 40px;
-    }
-
-    .mk-aparelho {
-        bottom: -84px;
-        width: 142px;
-        height: 280px;
-        margin-left: -71px;
-        padding: 8px;
-        border-radius: 26px;
-    }
-
-    .mk-aparelho__capa {
-        height: 50px;
-    }
-
-    .mk-aviso {
-        top: 44px;
-        left: max(12px, calc(50% - 190px));
-    }
-
-    .mk-painel__lado {
-        flex-basis: 42px;
-    }
-
-    .mk-painel__conteudo {
-        padding: 12px;
-    }
-
-    .mk-painel__numeros {
-        gap: 7px;
-    }
-
-    .mk-painel__numeros span {
-        padding: 8px;
-    }
-
-    .mk-painel__grafico {
-        height: 70px;
-        gap: 6px;
-    }
-
     /* Passos em linha do tempo vertical */
     .processo {
         margin-top: 56px;
@@ -5335,7 +4908,7 @@ h3 {
 
     /* Banner um pouco mais baixo que a tela: menos vazio em cima e embaixo */
     .area-cabeçalho {
-        min-height: min(calc(100svh - 56px), 680px);
+        min-height: min(calc(100svh - 94px), 600px);
         padding-bottom: 104px;
     }
 
@@ -5395,7 +4968,7 @@ h3 {
 
     /* Escurecimento do fundo centrado no bloco de texto */
     .codigo-fundo__desfoque {
-        background: radial-gradient(ellipse 90% 46% at 50% 50%, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.74) 55%, rgba(10, 10, 10, 0.22) 100%);
+        background: radial-gradient(ellipse 90% 46% at 50% 50%, rgba(11, 11, 11, 0.9) 0%, rgba(11, 11, 11, 0.74) 55%, rgba(11, 11, 11, 0.22) 100%);
     }
 
     /* Circuito com os binários no rodapé do banner */
@@ -5491,7 +5064,7 @@ h3 {
     width: 19%;
     padding: 7px;
     border-radius: 34px;
-    background: #0a0a0a;
+    background: #0b0b0b;
     box-shadow: 0 44px 70px -30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.25);
     transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -5517,7 +5090,7 @@ h3 {
 
 .projeto__titulo {
     margin: 0;
-    color: #0a0a0a;
+    color: #0b0b0b;
     font-size: clamp(1.6rem, 2.6vw, 2.15rem);
     font-weight: 700;
     line-height: 1.15;
@@ -5526,7 +5099,7 @@ h3 {
 
 .projeto__descricao {
     margin: 0;
-    color: #525252;
+    color: #4b4b4b;
     font-size: 1.02rem;
     line-height: 1.7;
 }
@@ -5540,7 +5113,7 @@ h3 {
     margin-top: 24px;
     padding: 0 24px;
     border-radius: 10px;
-    background: #0a0a0a;
+    background: #0b0b0b;
     color: #fff;
     font-size: 0.98rem;
     font-weight: 600;
@@ -5562,7 +5135,7 @@ h3 {
 }
 
 .projeto__botao:focus-visible {
-    outline: 2px solid #0a0a0a;
+    outline: 2px solid #0b0b0b;
     outline-offset: 3px;
 }
 
@@ -5719,5 +5292,1269 @@ h3 {
     to {
         opacity: 1;
         transform: none;
+    }
+}
+
+/* ========== MARCA GMM E PALETA DO SITE ==========
+   Cores da marca: #0b0b0b (preto), #4b4b4b (cinza dos textos) e #f5f5f5 (fundo claro).
+   Logo completo no cabeçalho (computador) e no rodapé; monograma acima do nome */
+:root {
+    --cor-primaria: #0b0b0b;
+    --cor-texto: #0b0b0b;
+    --cor-texto-claro: #4b4b4b;
+    --cor-destaque: #0b0b0b;
+    --cor-fundo: #f5f5f5;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #0b0b0b;
+}
+
+/* Logo no cabeçalho */
+.marca {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    margin-right: 44px;
+    padding: 6px 0;
+}
+
+.marca img {
+    display: block;
+    width: auto;
+    height: 34px;
+}
+
+.marca:focus-visible {
+    outline: 2px solid #f5f5f5;
+    outline-offset: 4px;
+}
+
+/* No celular os 4 links ocupam a linha toda; o monograma aparece no banner */
+@media (max-width: 760px) {
+    .marca {
+        display: none;
+    }
+}
+
+/* Monograma acima do nome (no lugar do símbolo de código) */
+.simbolo-codigo {
+    width: 76px;
+    margin-bottom: 20px;
+}
+
+.simbolo-codigo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 600px) {
+    .simbolo-codigo {
+        width: clamp(52px, 15vw, 62px);
+        margin: 0 auto 16px;
+    }
+}
+
+/* Logo no rodapé */
+.footer-logo {
+    display: block;
+    width: 190px;
+    height: auto;
+    margin-bottom: 18px;
+}
+
+/* ========== CABEÇALHO DO CELULAR IGUAL AO DO COMPUTADOR ==========
+   Sem menu hambúrguer: em cima o logo e o WhatsApp, embaixo os 4 links */
+@media (max-width: 760px) {
+    html {
+        scroll-padding-top: 100px;
+    }
+
+    .navegacao {
+        position: relative;
+        flex-wrap: wrap;
+        min-height: 0;
+        padding: 0 20px;
+        row-gap: 0;
+    }
+
+    .marca {
+        display: inline-flex;
+        margin-right: auto;
+        padding: 12px 0 4px;
+    }
+
+    .marca img {
+        height: 28px;
+    }
+
+    .links-navegacao {
+        width: 100%;
+    }
+
+    .links-navegacao a {
+        padding: 12px 0 14px;
+    }
+
+    /* Número do WhatsApp na mesma linha do logo, à direita */
+    .links-navegacao .contato-navegacao {
+        position: absolute;
+        top: 12px;
+        right: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 28px;
+        margin: 0;
+        padding: 0;
+        color: #f5f5f5;
+        font-size: 0.86rem;
+    }
+
+    .contato-navegacao__icone {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+@media (max-width: 359px) {
+    .navegacao {
+        padding: 0 12px;
+    }
+
+    .marca img {
+        height: 24px;
+    }
+
+    .links-navegacao .contato-navegacao {
+        top: 10px;
+        right: 12px;
+        gap: 6px;
+        font-size: 0.78rem;
+    }
+
+    .links-navegacao .contato-navegacao {
+        height: 28px;
+    }
+}
+
+/* ========== BANNER DA MARCA ==========
+   O cabeçalho mostra só o ícone; o nome completo (GMMF Web Development)
+   aparece uma vez, grande, no banner, com a letra do próprio logo.
+   Embaixo dele, como uma assinatura: quem desenvolve e o cargo.
+   Ordem: marca > assinatura > botão. No banner, só os textos têm animação de entrada; o resto fica parado */
+
+/* Ícone da marca no cabeçalho */
+.marca img {
+    height: 36px;
+}
+
+/* Nome da marca: o logo completo (ícone + GMMF Web Development) */
+.info-perfil h1.titulo-marca {
+    margin: 0;
+    line-height: 0;
+}
+
+.titulo-marca img,
+.assinatura-perfil,
+.simbolo-codigo {
+    width: clamp(320px, 40vw, 580px);
+    max-width: 100%;
+}
+
+/* Símbolo de código acima do nome, centralizado em relação ao logo */
+.simbolo-codigo {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 22px;
+    color: #f5f5f5;
+}
+
+.simbolo-codigo svg {
+    flex: none;
+    width: 56px;
+}
+
+.titulo-marca img {
+    display: block;
+    height: auto;
+}
+
+/* Assinatura: linha fina com o nome à esquerda e o cargo à direita,
+   na mesma largura do logo */
+.assinatura-perfil {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 20px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(245, 245, 245, 0.2);
+}
+
+.info-perfil .assinatura-perfil__nome {
+    margin: 0;
+    color: #f5f5f5;
+    font-size: 1.02rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+.info-perfil .assinatura-perfil .cargo-perfil {
+    display: block;
+    margin: 0 !important;
+    color: #9a9a9a;
+    font-size: 0.72rem !important;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.info-perfil .assinatura-perfil .cargo-perfil::before,
+.info-perfil .assinatura-perfil .cargo-perfil::after {
+    content: none;
+}
+
+.info-perfil .acoes-perfil {
+    margin-top: 36px;
+}
+
+/* Entrada dos textos: o símbolo surge, o logo se revela da esquerda para a direita, depois
+   a assinatura e o botão. Com "menos movimento" ligado, tudo aparece pronto */
+.simbolo-codigo {
+    animation: banner-surge 0.6s ease-out both;
+}
+
+.titulo-marca img {
+    animation: marca-revela 1s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both;
+}
+
+.assinatura-perfil {
+    animation: banner-surge 0.6s ease-out 0.6s both;
+}
+
+.info-perfil .acoes-perfil {
+    animation: banner-surge 0.6s ease-out 0.8s both;
+}
+
+@keyframes marca-revela {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes banner-surge {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+/* Tablet: o telão fica atrás do texto, então o logo pode crescer */
+@media (min-width: 601px) and (max-width: 900px) {
+    .titulo-marca img,
+    .assinatura-perfil,
+    .simbolo-codigo {
+        width: clamp(380px, 60vw, 500px);
+    }
+}
+
+@media (max-width: 760px) {
+    .marca img {
+        height: 30px;
+    }
+
+    .links-navegacao .contato-navegacao {
+        height: 30px;
+    }
+}
+
+/* Celular: tudo centralizado; nome e cargo um embaixo do outro */
+@media (max-width: 600px) {
+    .titulo-marca img,
+    .assinatura-perfil,
+    .simbolo-codigo {
+        width: min(90vw, 400px);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .simbolo-codigo {
+        margin-bottom: 18px;
+    }
+
+    .simbolo-codigo svg {
+        width: 46px;
+    }
+
+    .assinatura-perfil {
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        margin-top: 18px;
+        padding-top: 14px;
+    }
+
+    .info-perfil .assinatura-perfil .cargo-perfil {
+        font-size: 0.68rem !important;
+        letter-spacing: 0.24em;
+    }
+
+    .info-perfil .acoes-perfil {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 359px) {
+    .marca img {
+        height: 26px;
+    }
+
+    .info-perfil .assinatura-perfil__nome {
+        font-size: 0.94rem;
+    }
+}
+
+/* ========== BANNER: DETALHES À ESQUERDA (DISCRETOS) ==========
+   Grade de pontos e régua no mesmo cinza apagado dos outros desenhos,
+   só nos espaços vazios em volta do texto */
+.banner-desenhos__pontos,
+.banner-desenhos__regua {
+    position: absolute;
+}
+
+/* Grade de pontos pequena no alto, entre as listras e o telão */
+.banner-desenhos__pontos {
+    top: 44px;
+    left: calc(var(--inicio-texto) + 460px);
+    width: 48px;
+    height: 24px;
+    background: radial-gradient(circle, #333 1.1px, transparent 1.5px) 0 0 / 12px 12px;
+}
+
+/* Régua fina entre a linha da margem e o texto (só em telas largas) */
+.banner-desenhos__regua {
+    top: 40%;
+    left: calc(var(--inicio-texto) - 48px);
+    display: none;
+    width: 8px;
+    height: 101px;
+    background:
+        repeating-linear-gradient(180deg, #333 0 1px, transparent 1px 50px) left top / 8px 100% no-repeat,
+        repeating-linear-gradient(180deg, #262626 0 1px, transparent 1px 10px) left top / 4px 100% no-repeat;
+}
+
+@media (min-width: 1400px) {
+    .banner-desenhos__regua {
+        display: block;
+    }
+}
+
+@media (max-width: 1100px) {
+    .banner-desenhos__pontos {
+        top: 20px;
+        left: 204px;
+    }
+}
+
+@media (max-width: 600px) {
+    .banner-desenhos__pontos {
+        top: 18px;
+        left: 112px;
+    }
+}
+
+/* Símbolo: monitor com </> na tela */
+.simbolo-codigo svg {
+    width: 64px;
+}
+
+@media (max-width: 600px) {
+    .simbolo-codigo svg {
+        width: 54px;
+    }
+}
+
+/* ========== SOLUÇÕES: TELAS DE EXEMPLO ==========
+   Cada serviço mostra prints de uma página de exemplo (negócio fictício,
+   fotos de domínio público): no computador, numa janela de navegador,
+   e no celular, por cima, à direita */
+.servico-painel__palco {
+    height: 330px;
+}
+
+.exemplo__janela {
+    position: absolute;
+    top: 34px;
+    left: 6%;
+    width: 74%;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45), 0 10px 20px -14px rgba(0, 0, 0, 0.2);
+}
+
+.exemplo__barra {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 10px;
+    border-bottom: 1px solid #efefef;
+    background: #fafafa;
+}
+
+.exemplo__barra i {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d9d9d9;
+}
+
+/* Campo de endereço vazio, só para lembrar um navegador */
+.exemplo__barra span {
+    width: 44%;
+    height: 14px;
+    margin: 0 auto;
+    border-radius: 5px;
+    background: #efefef;
+}
+
+.exemplo__janela img,
+.exemplo__celular img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.exemplo__celular {
+    position: absolute;
+    top: 74px;
+    right: 6%;
+    width: 21%;
+    padding: 5px;
+    border-radius: 24px;
+    background: #0b0b0b;
+    box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.55);
+}
+
+.exemplo__celular img {
+    border-radius: 19px;
+}
+
+@media (max-width: 600px) {
+    .servico-painel__palco {
+        height: 230px;
+    }
+
+    .exemplo__janela {
+        top: 22px;
+        left: 5%;
+        width: 80%;
+        border-radius: 8px;
+    }
+
+    .exemplo__barra {
+        height: 20px;
+        gap: 4px;
+        padding: 0 8px;
+    }
+
+    .exemplo__barra i {
+        width: 5px;
+        height: 5px;
+    }
+
+    .exemplo__barra span {
+        height: 10px;
+    }
+
+    .exemplo__celular {
+        top: 52px;
+        right: 5%;
+        width: 29%;
+        padding: 4px;
+        border-radius: 18px;
+    }
+
+    .exemplo__celular img {
+        border-radius: 14px;
+    }
+
+    /* 4 serviços: abas em duas linhas de dois */
+    .servicos__abas {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .servicos__aba {
+        min-height: 46px;
+    }
+}
+
+/* ========== CONTATO: CARTÃO DE VISITA ==========
+   Sem caixa em volta. Esquerda: título, "O que você precisa?" e o botão
+   de pedir orçamento (a escolha entra na mensagem do WhatsApp).
+   Direita: cartão de visita (verso preto com a logo atrás, frente branca
+   com nome, cargo e contatos clicáveis).
+   Celular: texto > cartão > pedido */
+.area-contato {
+    max-width: 1200px;
+    padding: clamp(40px, 6vw, 72px) 20px clamp(32px, 5vw, 64px);
+}
+
+.contato {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-areas:
+        "intro cartoes"
+        "pedido cartoes";
+    gap: 30px clamp(40px, 6vw, 88px);
+    max-width: 1160px;
+    margin: 0 auto;
+    color: #0b0b0b;
+}
+
+.contato__intro {
+    grid-area: intro;
+    align-self: end;
+}
+
+.contato__pedido {
+    grid-area: pedido;
+    align-self: start;
+}
+
+.contato__cartoes {
+    grid-area: cartoes;
+    align-self: center;
+}
+
+/* Etiqueta com traço, no mesmo estilo do banner */
+.contato__rotulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #737373;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+}
+
+.contato__rotulo::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: rgba(11, 11, 11, 0.35);
+}
+
+.contato__intro h2 {
+    margin: 16px 0 16px;
+    text-wrap: balance;
+    color: #0b0b0b;
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+    line-height: 1.1;
+}
+
+.contato__texto {
+    max-width: 44ch;
+    margin: 0;
+    color: #4b4b4b;
+    font-size: 1.04rem;
+    line-height: 1.7;
+}
+
+/* ---------- Botão de pedir orçamento ---------- */
+.contato__whats {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    margin-top: 0;
+    padding: 0 22px 0 20px;
+    border-radius: 14px;
+    background: #0b0b0b;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contato__whats-icone {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.contato__seta {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+}
+
+.contato__whats:focus-visible {
+    outline: 2px solid #0b0b0b;
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .contato__whats:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.45);
+    }
+
+    .contato__whats:hover .contato__seta {
+        transform: translateX(3px);
+    }
+
+    .cartao__contatos a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .contato__copiar:hover {
+        border-color: #0b0b0b;
+    }
+}
+
+/* ---------- Cartões de visita ----------
+   Verso preto com a logo no centro; frente branca com nome, cargo e
+   contatos, e a parte preta com corte diagonal (no cartão largo fica à
+   direita; no estreito, do celular, fica no canto de baixo). */
+/* Textura de papel cartão fosco: relevo fino de luz e sombra (SVG, sem
+   imagem extra). Claro: multiplica no branco. Escuro: soft-light no preto. */
+.contato__cartoes {
+    --papel-claro: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27320%27%20height%3D%27320%27%3E%3Cfilter%20id%3D%27d%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.75%27%20numOctaves%3D%274%27%20stitchTiles%3D%27stitch%27%20result%3D%27r%27%2F%3E%3CfeDiffuseLighting%20in%3D%27r%27%20lighting-color%3D%27%23fff%27%20surfaceScale%3D%271.1%27%3E%3CfeDistantLight%20azimuth%3D%2745%27%20elevation%3D%2762%27%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%27c%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.03%27%20numOctaves%3D%274%27%20stitchTiles%3D%27stitch%27%20result%3D%27r%27%2F%3E%3CfeDiffuseLighting%20in%3D%27r%27%20lighting-color%3D%27%23fff%27%20surfaceScale%3D%273%27%3E%3CfeDistantLight%20azimuth%3D%2745%27%20elevation%3D%2755%27%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23d)%27%20opacity%3D%270.3%27%2F%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23c)%27%20opacity%3D%270.1%27%2F%3E%3C%2Fsvg%3E");
+    --papel-escuro: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27320%27%20height%3D%27320%27%3E%3Cfilter%20id%3D%27d%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.75%27%20numOctaves%3D%274%27%20stitchTiles%3D%27stitch%27%20result%3D%27r%27%2F%3E%3CfeDiffuseLighting%20in%3D%27r%27%20lighting-color%3D%27%23fff%27%20surfaceScale%3D%271.1%27%3E%3CfeDistantLight%20azimuth%3D%2745%27%20elevation%3D%2762%27%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%27c%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.03%27%20numOctaves%3D%274%27%20stitchTiles%3D%27stitch%27%20result%3D%27r%27%2F%3E%3CfeDiffuseLighting%20in%3D%27r%27%20lighting-color%3D%27%23fff%27%20surfaceScale%3D%273%27%3E%3CfeDistantLight%20azimuth%3D%2745%27%20elevation%3D%2755%27%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%234a4a4a%27%2F%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23d)%27%20opacity%3D%270.3%27%2F%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23c)%27%20opacity%3D%270.14%27%2F%3E%3C%2Fsvg%3E");
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 0 16px;
+}
+
+.cartao {
+    position: relative;
+    overflow: hidden;
+    border-radius: 7px;
+}
+
+/* O símbolo da marca, grande e apagado, nas partes pretas */
+.cartao--verso::after,
+.cartao--frente::after {
+    content: "";
+    position: absolute;
+    background: url("imagens/marca-icone.webp") no-repeat;
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+/* Verso */
+.cartao--verso {
+    width: 82%;
+    aspect-ratio: 1.75;
+    /* papel + luz vindo de cima à esquerda + tinta preta fosca */
+    background:
+        var(--papel-escuro),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.4) 100%),
+        #0b0b0b;
+    background-blend-mode: soft-light, normal;
+    /* espessura do papel + sombra de cartão apoiado na mesa */
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 1px 0 #1c1c1c,
+        0 2px 0 #111,
+        0 3px 6px rgba(0, 0, 0, 0.18),
+        0 16px 28px -14px rgba(0, 0, 0, 0.35),
+        0 36px 60px -36px rgba(0, 0, 0, 0.5);
+    transform: rotate(-5deg);
+}
+
+.cartao--verso::after {
+    top: 0;
+    right: -30%;
+    width: 54%;
+    height: 100%;
+    background-position: center;
+    background-size: contain;
+}
+
+.cartao--verso img {
+    position: absolute;
+    top: 40%;
+    left: 44%;
+    width: 58%;
+    height: auto;
+    transform: translate(-50%, -50%);
+}
+
+/* Frente (cartão estreito: tudo empilhado, faixa preta embaixo) */
+.cartao--frente {
+    z-index: 1;
+    width: 92%;
+    margin: -9% 0 0 auto;
+    padding: 24px 22px 82px;
+    background:
+        var(--papel-claro),
+        linear-gradient(135deg, #fff 0%, #fbfbfa 40%, #efefec 100%);
+    background-blend-mode: multiply, normal;
+    color: #0b0b0b;
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 0, 0, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 1px 0 #dcdcd8,
+        0 2px 0 #cdcdc8,
+        0 3px 6px rgba(0, 0, 0, 0.14),
+        0 18px 30px -14px rgba(0, 0, 0, 0.28),
+        0 40px 70px -40px rgba(0, 0, 0, 0.45);
+    transform: rotate(-2deg);
+}
+
+.cartao--frente::before,
+.cartao--frente::after {
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 112px;
+    clip-path: polygon(58% 60%, 100% 0, 100% 100%, 0 100%, 0 80%);
+}
+
+.cartao--frente::before {
+    content: "";
+    position: absolute;
+    background:
+        var(--papel-escuro),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.35)),
+        #0b0b0b;
+    background-blend-mode: soft-light, normal;
+}
+
+.cartao--frente::after {
+    background-position: right -26px bottom -14px;
+    background-size: auto 110%;
+    opacity: 0.12;
+}
+
+/* Ícone da logo (em preto) centralizado acima do nome */
+.cartao__pessoa {
+    text-align: center;
+}
+
+.cartao__marca {
+    display: block;
+    width: 62px;
+    height: auto;
+    margin: 0 auto 12px;
+    filter: brightness(0);
+}
+
+/* Leve efeito de impressão no papel */
+.cartao--frente .cartao__nome,
+.cartao--frente .cartao__cargo,
+.cartao__contatos a {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.cartao__nome {
+    margin: 0;
+    font-size: 1.16rem;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+}
+
+.cartao__nome span {
+    display: block;
+}
+
+.cartao__cargo {
+    margin: 6px 0 0;
+    color: #4b4b4b;
+    font-size: 0.92rem;
+}
+
+.cartao__contatos {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid #0b0b0b;
+    list-style: none;
+}
+
+.cartao__contatos li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.cartao__contatos a {
+    min-width: 0;
+    color: #0b0b0b;
+    font-size: 0.9rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.cartao__contatos a:focus-visible,
+.contato__copiar:focus-visible {
+    outline: 2px solid #0b0b0b;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Ícones em círculo preto */
+.cartao__ico {
+    flex: none;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    padding: 6px;
+    border-radius: 50%;
+    background: #0b0b0b;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}
+
+.cartao__ico--cheio {
+    padding: 5px;
+    fill: #fff;
+    stroke: none;
+}
+
+/* Copiar e-mail */
+.contato__copiar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid #d4d4d4;
+    border-radius: 7px;
+    background: #fff;
+    color: #0b0b0b;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.contato__copiar svg {
+    grid-area: 1 / 1;
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.contato__copiar-ok {
+    visibility: hidden;
+}
+
+.contato__copiar--feito {
+    border-color: #0b0b0b;
+    background: #0b0b0b;
+    color: #fff;
+}
+
+.contato__copiar--feito .contato__copiar-copia {
+    visibility: hidden;
+}
+
+.contato__copiar--feito .contato__copiar-ok {
+    visibility: visible;
+}
+
+/* Aviso "E-mail copiado" em um balão acima do e-mail */
+.contato__aviso:empty {
+    display: none;
+}
+
+.contato__aviso {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 34px;
+    z-index: 2;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #0b0b0b;
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Cartão largo: nome | contatos, parte preta à direita */
+@container (min-width: 580px) {
+    .cartao--verso {
+        width: 80%;
+    }
+
+    .cartao--frente {
+        display: flex;
+        align-items: center;
+        width: 94%;
+        aspect-ratio: 1.75;
+        margin-top: -8%;
+        padding: 0 0 0 6%;
+    }
+
+    .cartao__conteudo {
+        display: flex;
+        align-items: center;
+    }
+
+    .cartao__pessoa {
+        padding-right: 20px;
+    }
+
+    .cartao__marca {
+        width: 56px;
+        margin-bottom: 10px;
+    }
+
+    .cartao__contatos {
+        margin: 0;
+        padding: 4px 0 4px 20px;
+        border-top: 0;
+        border-left: 1px solid #0b0b0b;
+    }
+
+    .cartao__nome {
+        font-size: 1.08rem;
+    }
+
+    .cartao__cargo {
+        font-size: 0.86rem;
+    }
+
+    .cartao__contatos a {
+        font-size: 0.84rem;
+    }
+
+    .cartao--frente::before,
+    .cartao--frente::after {
+        top: 0;
+        width: 36%;
+        height: auto;
+        clip-path: polygon(62% 0, 100% 0, 100% 100%, 0 100%, 30% 72%);
+    }
+
+    .cartao--frente::after {
+        background-position: right -34% center;
+        background-size: 100% auto;
+    }
+}
+
+/* ---------- Tablet: uma coluna ---------- */
+@media (max-width: 900px) {
+    .contato {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "intro"
+            "cartoes"
+            "pedido";
+        gap: 34px;
+    }
+
+    .contato__intro,
+    .contato__cartoes {
+        align-self: auto;
+    }
+
+    .contato__cartoes {
+        width: min(100%, 620px);
+    }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+    .area-contato {
+        padding: 40px 16px 56px;
+    }
+
+    .contato {
+        gap: 30px;
+    }
+
+    .contato__intro h2 {
+        margin: 14px 0 12px;
+        font-size: clamp(1.6rem, 7.4vw, 2rem);
+    }
+
+    .contato__texto {
+        font-size: 1rem;
+    }
+
+    .contato__whats {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+/* Botão: em telas estreitas o ícone já diz que é WhatsApp */
+@media (max-width: 400px) {
+    .contato__whats-no {
+        display: none;
+    }
+}
+
+/* Celulares bem estreitos */
+@media (max-width: 359px) {
+    .cartao--frente {
+        padding: 20px 16px 86px;
+    }
+
+    .cartao__nome {
+        font-size: 1.05rem;
+    }
+
+    .cartao__contatos a {
+        font-size: 0.82rem;
+    }
+
+    .contato__whats {
+        gap: 10px;
+        padding: 0 16px;
+        font-size: 0.95rem;
+    }
+}
+
+
+/* ========== RODAPÉ ==========
+   Tipográfico: contatos grandes em cima, assinatura + menu, a logo
+   ocupando a largura toda e a linha final. Sem ícones nem colunas. */
+footer.rodape {
+    margin-top: 0;
+    overflow: hidden;
+    background: #0b0b0b;
+    color: #a3a3a3;
+}
+
+.rodape__conteudo {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: clamp(56px, 7vw, 88px) 20px 0;
+}
+
+/* Contatos em destaque */
+.rodape__contatos {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 28px 40px;
+    padding-bottom: clamp(40px, 5vw, 56px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.rodape__contato {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.rodape__rotulo {
+    color: #737373;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.rodape__valor {
+    padding-bottom: 4px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: background-size 0.35s ease;
+}
+
+/* Assinatura + menu */
+.rodape__meio {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px 48px;
+    padding: 32px 0 0;
+}
+
+.rodape__assinatura {
+    max-width: 46ch;
+    margin: 0;
+    color: #a3a3a3;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.rodape__assinatura strong {
+    display: block;
+    margin-bottom: 2px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.rodape__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rodape__nav a {
+    color: #a3a3a3;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+/* A logo como assinatura, antes da linha final */
+.rodape__logo-link {
+    display: block;
+    width: fit-content;
+    margin-top: clamp(40px, 5vw, 56px);
+    transition: opacity 0.2s ease;
+}
+
+.rodape__logo {
+    display: block;
+    width: clamp(200px, 22vw, 280px);
+    height: auto;
+}
+
+/* Linha final */
+.rodape__base {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding: clamp(24px, 3vw, 32px) 0 32px;
+}
+
+.rodape__base p {
+    margin: 0;
+    color: #737373;
+    font-size: 0.85rem;
+}
+
+.rodape :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+@media (hover: hover) {
+    .rodape__contato:hover .rodape__valor {
+        background-size: 100% 1px;
+    }
+
+    .rodape__nav a:hover {
+        color: #fff;
+    }
+
+    .rodape__logo-link:hover {
+        opacity: 0.8;
+    }
+}
+
+/* Tablet: contatos um embaixo do outro */
+@media (max-width: 900px) {
+    .rodape__contatos {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+    }
+
+    .rodape__valor {
+        font-size: 1.5rem;
+    }
+
+    .rodape__meio {
+        flex-direction: column;
+    }
+}
+
+/* Celular */
+@media (max-width: 600px) {
+    .rodape__conteudo {
+        padding: 52px 20px 0;
+    }
+
+    .rodape__contatos {
+        gap: 22px;
+        padding-bottom: 36px;
+    }
+
+    .rodape__contato {
+        gap: 8px;
+    }
+
+    .rodape__valor {
+        font-size: min(1.4rem, 6.2vw);
+    }
+
+    .rodape__meio {
+        gap: 22px;
+        padding-top: 28px;
+    }
+
+    .rodape__nav {
+        gap: 10px 22px;
+    }
+
+    .rodape__logo-link {
+        margin-top: 36px;
+    }
+
+    .rodape__logo {
+        width: 210px;
+    }
+
+    .rodape__base {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 0 28px;
+    }
+}
+
+@media (max-width: 359px) {
+    .rodape__conteudo {
+        padding-inline: 16px;
     }
 }

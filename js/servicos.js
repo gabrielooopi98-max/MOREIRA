@@ -1,5 +1,5 @@
 // SERVIÇOS: abas acessíveis (clique, setas, Home e End)
-// Sem JavaScript, os três painéis aparecem um embaixo do outro
+// Sem JavaScript, os painéis aparecem um embaixo do outro
 (() => {
     const raiz = document.querySelector('.servicos');
     if (!raiz) return;
