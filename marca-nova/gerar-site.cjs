@@ -1,8 +1,8 @@
 // Arquivos da marca mora usados no site (em branco, para os fundos pretos):
 //   imagens/mora-icone.svg          o M com asas (cabeçalho, cartão e marca-d'água)
-//   imagens/mora-logo.svg           "Mora.": o M do ícone no lugar do m + DESENVOLVIMENTO WEB (banner, verso do cartão e rodapé)
+//   imagens/moreira-logo.svg        "Moreira.": o M do ícone + oreira. + DESENVOLVIMENTO WEB (banner, verso do cartão e rodapé)
 //   imagens/mora-logo-completo.svg  M + mora. + DESENVOLVIMENTO WEB (versão anterior; o site não usa mais)
-//   marca-nova/compartilhar.svg     imagem do link compartilhado; o site usa ela em PNG: imagens/mora-compartilhar.png
+//   marca-nova/compartilhar.svg     imagem do link compartilhado (o logo Moreira no meio); o site usa ela em PNG: imagens/moreira-compartilhar.png
 //                                   (depois de gerar o SVG, é preciso exportar o PNG de novo, em 1200 x 630)
 // montar(false) dá a versão sem a frase, se um dia precisar (hoje o site não usa).
 // O M vem de m-anjo.cjs; o nome e a frase vêm de nome-mora.cjs (opção B, chanfro, escolhida pelo Gabriel).
@@ -12,7 +12,7 @@
 // Uso: node gerar-site.cjs
 const fs = require('fs');
 const { mAsas, PADRAO } = require('./m-anjo.cjs');
-const { OPCOES, palavra, frase, mover } = require('./nome-mora.cjs');
+const { OPCOES, palavra, frase, mover, contorno, losango } = require('./nome-mora.cjs');
 const IMG = __dirname + '/../imagens/';
 const NOME = 'chanfro';
 const r2 = (n) => Math.round(n * 100) / 100;
@@ -58,7 +58,7 @@ function montarEmpilhado() {
 // Este SVG fica em marca-nova/compartilhar.svg; o site usa a versão em PNG (imagens/mora-compartilhar.png),
 // porque as redes não aceitam SVG nessa imagem.
 function compartilhar() {
-  const W = 1200, H = 630, e = montarEmpilhado(), k = 300 / e.h;
+  const W = 1200, H = 630, e = nomeComIcone(), k = 760 / e.w; // o logo Moreira no meio
   const x = (W - e.w * k) / 2, y = (H - e.h * k) / 2 - 6;
   const m = 48, a = 30;
   const cantos = `M${m + a} ${m}H${m}V${m + a}M${W - m - a} ${m}H${W - m}V${m + a}M${m} ${H - m - a}V${H - m}H${m + a}M${W - m} ${H - m - a}V${H - m}H${W - m - a}`;
@@ -66,22 +66,37 @@ function compartilhar() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#0b0b0b"/><path d="${cantos}" fill="none" stroke="#4a4a4a" stroke-width="2"/><g transform="translate(${r2(x)} ${r2(y)}) scale(${r2(k * 1000) / 1000})">${pecas}</g></svg>\n`;
 }
 
-// ---- logo: "Mora." com o M do ícone no lugar do m (pedido do Gabriel) ----
-// O M (104 x 80) entra como maiúscula: a base dele é a base das letras "ora.", que têm 60 de altura.
+// ---- logo: "Moreira." com o M do ícone no lugar do M (a marca passou de mora para Moreira) ----
+// O M (104 x 80) entra como maiúscula: a base dele é a base das letras "oreira.", que têm 60 de altura.
+// O o, os r e o a vêm do nome mora (opção B, chanfro). O e e o i foram desenhados aqui no mesmo estilo:
+//   e  como o o, com a barra do meio e a ponta de baixo aberta à direita; canto de baixo à esquerda chanfrado
+//   i  a haste com o traço do nome; o pingo é um losango da largura da haste, no alto do M
 // DESENVOLVIMENTO WEB vai embaixo, na largura toda.
 const VAO_M = 10; // entre o M e o o
+function letrasMoreira() {
+  const L = OPCOES[NOME].letras();
+  const H = L.H, T = L.T, k = { c: 0.75 * T };
+  const we = 57, yb = (H - T) / 2; // barra do meio do e, centralizada
+  const e = { w: we, ev: true, d: contorno([[0, 0, k], [we, 0, k], [we, yb + T], [T, yb + T], [T, H - T], [we, H - T], [we, H], [0, H, k]])
+    + contorno([[T, T], [we - T, T], [we - T, yb], [T, yb]]) };
+  const yPingo = -(PADRAO.H - H); // topo do M, acima das letras
+  const i = { w: T, d: contorno([[0, 0], [T, 0], [T, H], [0, H]])
+    + `M${T / 2} ${yPingo}L${T} ${yPingo + T / 2}L${T / 2} ${yPingo + T}L0 ${yPingo + T / 2}Z` };
+  const ponto = losango(H, T);
+  // o, r, e, i, r, a, ponto final, com os espaços entre cada par
+  return { H, gs: [[L.o, 8.5], [L.r, 5.5], [e, 7.5], [i, 8.5], [L.r, 5.5], [L.a, 6.5], [ponto, 0]] };
+}
 function nomeComIcone() {
   const ic = icone();
-  const L = OPCOES[NOME].letras();
-  const n = palavra(L);
-  const yL = ic.h - n.H;
-  const tiraM = L.m.w + L.pares[0]; // "ora." começa depois do m e do primeiro espaço
-  const ora = n.pecas.slice(1).map((p) => ({ d: mover(p.d, ic.w + VAO_M - tiraM, yL), ev: p.ev }));
-  const largura = ic.w + VAO_M + n.largura - tiraM;
+  const { H, gs } = letrasMoreira();
+  const yL = ic.h - H;
+  let x = ic.w + VAO_M; const letras = [];
+  gs.forEach(([l, esp]) => { letras.push({ d: mover(l.d, x, yL), ev: !!l.ev }); x += l.w + esp; });
+  const largura = x;
   const yFrase = ic.h + VAO;
   const fr = frase('DESENVOLVIMENTO WEB', largura, OPCOES[NOME].frase, FRASE);
   const tag = fr.pecas.map((p) => ({ d: mover(p.d, 0, yFrase), ev: p.ev }));
-  return { pecas: [ic.peca, ...ora, ...tag], w: largura, h: yFrase + FRASE };
+  return { pecas: [ic.peca, ...letras, ...tag], w: largura, h: yFrase + FRASE };
 }
 
 module.exports = { icone, montar, montarEmpilhado, nomeComIcone, compartilhar, svg };
@@ -91,7 +106,7 @@ if (require.main === module) {
   const b = montar(true);
   fs.writeFileSync(IMG + 'mora-logo-completo.svg', svg(b.pecas, b.w, b.h));
   const nb = nomeComIcone();
-  fs.writeFileSync(IMG + 'mora-logo.svg', svg(nb.pecas, nb.w, nb.h));
+  fs.writeFileSync(IMG + 'moreira-logo.svg', svg(nb.pecas, nb.w, nb.h));
   fs.writeFileSync(__dirname + '/compartilhar.svg', compartilhar());
-  console.log('ícone', r2(ic.w), r2(ic.h), '| completo', r2(b.w), r2(b.h), '| Mora.', r2(nb.w), r2(nb.h), '| compartilhar.svg 1200 x 630');
+  console.log('ícone', r2(ic.w), r2(ic.h), '| completo', r2(b.w), r2(b.h), '| Moreira.', r2(nb.w), r2(nb.h), '| compartilhar.svg 1200 x 630');
 }
