@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banner novo · rodada 4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;500;600;700&display=swap">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f4f4f4;
+            color: #0b0b0b;
+            font-family: "Outfit", sans-serif;
+            line-height: 1.55;
+        }
+
+        .prancha {
+            width: min(1240px, calc(100% - 48px));
+            margin: 0 auto;
+            padding: 64px 0 80px;
+        }
+
+        .rotulo {
+            margin: 0 0 12px;
+            color: #6b6b6b;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: "Archivo Black", sans-serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 400;
+            line-height: 1.05;
+        }
+
+        .intro {
+            max-width: 62ch;
+            margin: 18px 0 0;
+            color: #4b4b4b;
+            font-size: 1.08rem;
+        }
+
+        .opcao {
+            margin-top: 64px;
+            padding-top: 36px;
+            border-top: 1px solid #d4d4d4;
+        }
+
+        .opcao__topo {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 10px 16px;
+        }
+
+        h2 {
+            margin: 0;
+            font-family: "Archivo Black", sans-serif;
+            font-size: 1.7rem;
+            font-weight: 400;
+        }
+
+        .selo {
+            padding: 4px 10px;
+            border-radius: 2px;
+            background: #0b0b0b;
+            color: #f5f5f5;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .opcao__ideia {
+            max-width: 70ch;
+            margin: 10px 0 0;
+            color: #2b2b2b;
+            font-size: 1.05rem;
+        }
+
+        .telas {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 210px;
+            align-items: start;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        figure {
+            margin: 0;
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #d4d4d4;
+            border-radius: 4px;
+        }
+
+        figcaption a { color: inherit; }
+
+        code { font-size: .92em; }
+
+        figcaption {
+            margin-top: 8px;
+            color: #6b6b6b;
+            font-size: 0.82rem;
+        }
+
+        .telas--perto {
+            grid-template-columns: minmax(0, 0.48fr);
+            margin-top: 16px;
+        }
+
+        .telas--troca {
+            grid-template-columns: minmax(0, 0.62fr);
+            margin-top: 16px;
+        }
+
+        .notas {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px 28px;
+            margin: 24px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .notas li {
+            position: relative;
+            padding-left: 18px;
+            color: #3b3b3b;
+            font-size: 0.98rem;
+            text-wrap: pretty;
+        }
+
+        .notas li::before {
+            content: "";
+            position: absolute;
+            top: 0.62em;
+            left: 0;
+            width: 7px;
+            height: 7px;
+            background: #0b0b0b;
+            transform: rotate(45deg);
+        }
+
+        .notas .atencao::before {
+            background: transparent;
+            box-shadow: inset 0 0 0 1.5px #0b0b0b;
+        }
+
+        .fim {
+            margin-top: 64px;
+            padding: 28px 32px;
+            border-radius: 4px;
+            background: #0b0b0b;
+            color: #d4d4d4;
+        }
+
+        .fim p {
+            margin: 0;
+        }
+
+        .fim p + p {
+            margin-top: 10px;
+        }
+
+        .fim strong {
+            color: #f5f5f5;
+        }
+
+        .fim a {
+            color: #f5f5f5;
+        }
+
+        @media (max-width: 760px) {
+            .telas {
+                grid-template-columns: 1fr 120px;
+                gap: 14px;
+            }
+
+            .telas--perto,
+            .telas--troca {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .notas {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="prancha">
+        <p class="rotulo">mora · banner · rodada 4</p>
+        <h1>Três detalhes de quem cria sites</h1>
+        <p class="intro">
+            O M grande voltou para o meio, sozinho, e embaixo dele o nome ficou "Mora." com o M do ícone.
+            Tirei as linhas de construção e as marcas de corte. No lugar, três ideias tiradas do dia a dia
+            de quem programa e cria sites, todas em cinza e paradas.
+        </p>
+
+        <section class="opcao">
+            <div class="opcao__topo">
+                <h2>F1 · Inspecionar elemento</h2>
+                <span class="selo">Recomendado</span>
+            </div>
+            <p class="opcao__ideia">O M aparece como se estivesse sendo inspecionado no navegador, do jeito que eu vejo quando monto um site: a caixa tracejada em volta, a etiqueta com o nome e as medidas reais do M, a setinha do mouse em cima e, embaixo, o caminho do elemento na página.</p>
+            <div class="telas">
+                <figure><img src="prancha/f1-inspecionar-1440.png" alt="F1 · Inspecionar elemento no computador" width="1440" height="891">
+                    <figcaption>Computador · <a href="f1-inspecionar.html">abrir o protótipo</a></figcaption>
+                </figure>
+                <figure><img src="prancha/f1-inspecionar-390.png" alt="F1 · Inspecionar elemento no celular" width="390" height="662">
+                    <figcaption>Celular</figcaption>
+                </figure>
+            </div>
+            <ul class="notas">
+                <li>É a que mais conversa com o serviço: mostra o site sendo feito, sem precisar de tela de código.</li>
+                <li>As medidas da etiqueta são as de verdade e mudam conforme o tamanho da tela.</li>
+                <li>Pouca coisa em volta: a caixa, a etiqueta e uma linha embaixo.</li>
+            </ul>
+        </section>
+
+        <section class="opcao">
+            <div class="opcao__topo">
+                <h2>F2 · Editor de código</h2>
+            </div>
+            <p class="opcao__ideia">O banner vira um trecho de código: os números de linha descem pela margem da esquerda, a tag <code>&lt;header class="mora"&gt;</code> abre em cima e <code>&lt;/header&gt;</code> fecha embaixo, com a linha pontilhada de recuo ligando as duas, como no editor.</p>
+            <div class="telas">
+                <figure><img src="prancha/f2-editor-1440.png" alt="F2 · Editor de código no computador" width="1440" height="891">
+                    <figcaption>Computador · <a href="f2-editor.html">abrir o protótipo</a></figcaption>
+                </figure>
+                <figure><img src="prancha/f2-editor-390.png" alt="F2 · Editor de código no celular" width="390" height="662">
+                    <figcaption>Celular</figcaption>
+                </figure>
+            </div>
+            <ul class="notas">
+                <li>O mais "programação" dos três: quem bate o olho já reconhece o editor.</li>
+                <li>Fica todo encostado na esquerda; o lado direito continua limpo.</li>
+                <li>No celular os números ocupam a margem no lugar das réguas.</li>
+            </ul>
+        </section>
+
+        <section class="opcao">
+            <div class="opcao__topo">
+                <h2>F3 · Grade do layout</h2>
+            </div>
+            <p class="opcao__ideia">As 12 colunas que a gente usa para montar a página aparecem bem de leve atrás do banner, numeradas em cima, como na grade do inspetor de layout. No celular viram 4 colunas.</p>
+            <div class="telas">
+                <figure><img src="prancha/f3-grade-1440.png" alt="F3 · Grade do layout no computador" width="1440" height="891">
+                    <figcaption>Computador · <a href="f3-grade.html">abrir o protótipo</a></figcaption>
+                </figure>
+                <figure><img src="prancha/f3-grade-390.png" alt="F3 · Grade do layout no celular" width="390" height="662">
+                    <figcaption>Celular</figcaption>
+                </figure>
+            </div>
+            <ul class="notas">
+                <li>Mostra a parte de design e montagem do site, não só o código.</li>
+                <li>Ocupa o banner inteiro, então é a que mais muda o visual.</li>
+                <li>O M ocupa as quatro colunas do meio.</li>
+            </ul>
+        </section>
+
+        <div class="fim">
+            <p><strong>Me diz qual você prefere</strong>, ou se quer misturar (por exemplo, a etiqueta do F1 com os números do F2).</p>
+            <p>O site agora está sem detalhe nenhum em volta do M, só com as réguas das laterais, até você escolher.</p>
+        </div>
+    </main>
+</body>
+
+</html>

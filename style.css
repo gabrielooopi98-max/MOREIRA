@@ -5944,7 +5944,7 @@ body {
     position: absolute;
     top: 40%;
     left: 44%;
-    width: 58%;
+    width: 46%;
     height: auto;
     transform: translate(-50%, -50%);
 }
@@ -6649,7 +6649,7 @@ footer.rodape {
 
 .rodape__logo {
     display: block;
-    width: clamp(200px, 22vw, 280px);
+    width: clamp(160px, 17vw, 220px);
     height: auto;
 }
 
@@ -6737,7 +6737,7 @@ footer.rodape {
     }
 
     .rodape__logo {
-        width: 210px;
+        width: 168px;
     }
 
     .rodape__base {

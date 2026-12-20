@@ -1,0 +1,147 @@
+/* ===== Rodada 4: detalhes do banner (protótipos) ===== */
+.banner [aria-hidden="true"] { pointer-events: none; }
+.det-f1, .det-f2, .det-f3 {
+    --mono: ui-monospace, "Cascadia Code", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* --- F1: inspecionar elemento (como no DevTools, em tons de cinza) --- */
+.det-f1 .banner__marca { position: relative; }
+.det-caixa {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: calc(var(--m) + 16px);
+    height: calc(var(--m) * 80 / 104 + 16px);
+    transform: translateX(-50%);
+    border: 1px dashed #4a4a4a;
+    background: rgb(255 255 255 / .02);
+}
+.det-dica {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: -1px;
+    padding: 6px 9px;
+    border: 1px solid #2e2e2e;
+    border-radius: 3px;
+    background: #161616;
+    color: #9a9a9a;
+    font: 400 12px/1 var(--mono);
+    white-space: nowrap;
+}
+.det-dica::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 12px;
+    border: 5px solid transparent;
+    border-top-color: #2e2e2e;
+}
+.det-dica b { color: #e6e6e6; font-weight: 400; }
+.det-dica i { margin-left: 8px; color: #6a6a6a; font-style: normal; }
+.det-cursor {
+    position: absolute;
+    right: 22%;
+    bottom: 12%;
+    width: 14px;
+    fill: #f5f5f5;
+    stroke: #0b0b0b;
+    stroke-width: 1;
+}
+.det-trilha {
+    position: absolute;
+    left: 0;
+    bottom: 22px;
+    display: flex;
+    gap: 14px;
+    max-width: 100%;
+    margin: 0;
+    overflow: hidden;
+    color: #4f4f4f;
+    font: 400 12px/1 var(--mono);
+    white-space: nowrap;
+}
+.det-trilha b {
+    padding: 3px 6px;
+    margin-top: -3px;
+    background: #1a1a1a;
+    color: #b0b0b0;
+    font-weight: 400;
+}
+@media (max-width: 760px) {
+    .det-trilha { bottom: 18px; gap: 10px; font-size: 11px; }
+    .det-trilha span:nth-child(-n+3) { display: none; }
+    .det-dica { font-size: 11px; padding: 5px 8px; }
+}
+@media (max-width: 400px) {
+    .det-trilha span:nth-child(4) { display: none; }
+}
+
+/* --- F2: editor de código (números de linha e a tag que abre e fecha o banner) --- */
+.det-editor {
+    --passo: 24px;
+    --topo: 28px;
+    --ultima: 20;
+    position: absolute;
+    inset: 0;
+    font: 400 13px/var(--passo) var(--mono);
+    color: #555;
+}
+.det-numeros {
+    position: absolute;
+    top: var(--topo);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: 22px;
+    height: calc(var(--ultima) * var(--passo) + var(--passo));
+    overflow: hidden;
+    color: #333;
+    font-size: 11px;
+    text-align: right;
+}
+.det-numeros span { flex: none; height: var(--passo); }
+.det-abre, .det-fecha { position: absolute; left: 40px; white-space: nowrap; }
+.det-abre { top: var(--topo); }
+.det-fecha { top: calc(var(--topo) + var(--ultima) * var(--passo)); }
+.det-abre i { color: #7a7a7a; font-style: normal; }
+.det-abre u { color: #a8a8a8; text-decoration: none; }
+.det-guia {
+    position: absolute;
+    top: calc(var(--topo) + var(--passo));
+    left: 44px;
+    height: calc((var(--ultima) - 1) * var(--passo));
+    border-left: 1px dotted #2e2e2e;
+}
+@media (max-width: 760px) {
+    .det-editor { --passo: 20px; --topo: 22px; font-size: 11px; }
+    .det-numeros { left: -19px; width: 14px; font-size: 9px; }
+    .det-abre, .det-fecha { left: 0; }
+    .det-guia { left: 4px; }
+}
+
+/* --- F3: grade do layout (12 colunas, como o inspetor de grid) --- */
+.det-grade {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+}
+.det-grade span {
+    padding-top: 14px;
+    border-right: 1px solid #1b1b1b;
+    border-left: 1px solid #1b1b1b;
+    background: rgb(255 255 255 / .018);
+    color: #3d3d3d;
+    font: 400 11px/1 var(--mono);
+    text-align: center;
+}
+.det-f3 .banner__marca, .det-f3 .banner__frase { position: relative; }
+@media (max-width: 760px) {
+    .det-grade { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .det-grade span:nth-child(n+5) { display: none; }
+}
+/* no celular os números ficam na margem, no lugar das réguas */
+@media (max-width: 760px) {
+    .area-cabeçalho:has(.det-f2)::before { display: none; }
+}

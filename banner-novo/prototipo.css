@@ -1,0 +1,841 @@
+/* Protótipos do banner novo: três caminhos para comparar (não é o CSS do site).
+   Tudo preto e branco, sem circuitos nem telão de código. */
+
+.bn {
+    position: relative;
+    overflow: hidden;
+    background: #0b0b0b;
+    color: #f5f5f5;
+}
+
+.bn__dentro {
+    position: relative;
+    width: min(1160px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.bn h1 {
+    margin: 0;
+}
+
+.bn__marca {
+    line-height: 0;
+}
+
+.bn__marca img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.bn__frase {
+    margin: 0;
+    color: #a3a3a3;
+    text-wrap: balance;
+    font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+    line-height: 1.6;
+}
+
+.bn__frase strong {
+    color: #f5f5f5;
+    font-weight: 600;
+}
+
+.bn__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Botões: o mesmo desenho dos botões do site (texto em caixa-alta e o ícone
+   numa célula à direita, separada por uma linha fina), invertido para o preto */
+.bn-botao {
+    --celula: 54px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--celula);
+    padding: 0 calc(var(--celula) + 22px) 0 22px;
+    border-radius: 2px;
+    background: #f5f5f5;
+    color: #0b0b0b;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.bn-botao::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: var(--celula);
+    bottom: 0;
+    width: 1px;
+    background: rgba(11, 11, 11, 0.16);
+}
+
+.bn-botao svg {
+    position: absolute;
+    top: 50%;
+    right: calc(var(--celula) / 2);
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    transform: translate(50%, -50%);
+}
+
+.bn-botao:hover {
+    background: #ffffff;
+}
+
+.bn-botao--contorno {
+    background: transparent;
+    color: #f5f5f5;
+    box-shadow: inset 0 0 0 1px rgba(245, 245, 245, 0.3);
+}
+
+.bn-botao--contorno::before {
+    background: rgba(245, 245, 245, 0.2);
+}
+
+.bn-botao--contorno:hover {
+    background: rgba(245, 245, 245, 0.06);
+}
+
+.bn-botao:focus-visible {
+    outline: 2px solid #f5f5f5;
+    outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+    .bn__acoes {
+        flex-direction: column;
+    }
+
+    .bn-botao {
+        width: 100%;
+    }
+}
+
+/* ================= A · VITRINE =================
+   Texto à esquerda; à direita, três celulares com os tipos de site que você faz,
+   subindo da borda de baixo do banner. O do meio fica na frente e mais alto. */
+.bn--a .bn__dentro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    column-gap: 40px;
+    min-height: clamp(560px, 44vw, 640px);
+}
+
+.bn--a .bn__texto {
+    padding: 72px 0 80px;
+}
+
+.bn--a .bn__marca {
+    width: min(100%, 470px);
+}
+
+.bn--a .bn__frase {
+    max-width: 34ch;
+    margin-top: 30px;
+}
+
+.bn--a .bn__acoes {
+    margin-top: 36px;
+}
+
+.bn--a .bn__vitrine {
+    --cel: 200px;
+    --passo: 180px;
+    position: relative;
+    align-self: stretch;
+}
+
+.bn-cel {
+    position: absolute;
+    left: calc(50% - var(--cel) / 2);
+    bottom: -150px;
+    width: var(--cel);
+    aspect-ratio: 421 / 912;
+    padding: 7px;
+    border-radius: 30px;
+    background: #191919;
+    box-shadow: 0 0 0 1px #2c2c2c;
+}
+
+.bn-cel img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 23px;
+    object-fit: cover;
+    object-position: top;
+}
+
+.bn-cel--1 {
+    translate: calc(var(--passo) * -1) 0;
+}
+
+.bn-cel--2 {
+    z-index: 1;
+    bottom: -40px;
+}
+
+.bn-cel--3 {
+    translate: var(--passo) 0;
+}
+
+@media (max-width: 1100px) {
+    .bn--a .bn__dentro {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 24px;
+    }
+
+    .bn--a .bn__vitrine {
+        --cel: 170px;
+        --passo: 150px;
+    }
+}
+
+/* Tablet e celular: texto centralizado em cima, celulares embaixo */
+@media (max-width: 900px) {
+    .bn--a .bn__dentro {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        text-align: center;
+    }
+
+    .bn--a .bn__texto {
+        padding: 52px 0 36px;
+    }
+
+    .bn--a .bn__marca {
+        width: min(100%, 420px);
+        margin: 0 auto;
+    }
+
+    .bn--a .bn__frase {
+        max-width: 34ch;
+        margin: 22px auto 0;
+    }
+
+    .bn--a .bn__acoes {
+        justify-content: center;
+        margin-top: 28px;
+    }
+
+    .bn--a .bn__vitrine {
+        --cel: 170px;
+        --passo: 160px;
+        height: 300px;
+    }
+
+    .bn-cel {
+        bottom: -140px;
+    }
+
+    .bn-cel--2 {
+        bottom: -70px;
+    }
+}
+
+@media (max-width: 760px) {
+    .bn--a .bn__texto {
+        padding: 44px 0 34px;
+    }
+
+    .bn--a .bn__marca {
+        width: min(100%, 400px);
+    }
+
+    .bn--a .bn__frase {
+        max-width: 30ch;
+    }
+
+    .bn--a .bn__vitrine {
+        --cel: 140px;
+        --passo: 124px;
+        height: 250px;
+    }
+
+    .bn-cel {
+        bottom: -110px;
+        padding: 5px;
+        border-radius: 22px;
+    }
+
+    .bn-cel img {
+        border-radius: 17px;
+    }
+
+    .bn-cel--2 {
+        bottom: -60px;
+    }
+}
+
+/* ================= B · FRASE =================
+   Só tipografia, grande. "mora" aparece com as letras do logo, e o ponto final
+   é o losango do coração do M. */
+.bn--b .bn__dentro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: clamp(560px, 44vw, 640px);
+    padding: 80px 0 88px;
+}
+
+.bn--b .bn__titulo {
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(2.6rem, 7.2vw, 6.6rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+}
+
+.bn-mora {
+    display: inline-block;
+    height: 0.6em;
+    margin: 0 0.02em;
+    vertical-align: baseline;
+}
+
+.bn-mora svg,
+.bn-ponto svg {
+    display: block;
+    width: auto;
+    height: 100%;
+    fill: currentColor;
+}
+
+.bn-ponto {
+    display: inline-block;
+    height: 0.24em;
+    margin-left: 0.08em;
+    vertical-align: baseline;
+}
+
+.bn--b .bn__base {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 44px;
+    padding-top: 32px;
+    border-top: 1px solid #262626;
+}
+
+.bn--b .bn__frase {
+    max-width: 36ch;
+}
+
+.bn--b .bn__acoes {
+    flex: none;
+}
+
+@media (max-width: 760px) {
+    .bn--b .bn__dentro {
+        min-height: 0;
+        padding: 52px 0 56px;
+    }
+
+    .bn--b .bn__titulo {
+        font-size: clamp(2.3rem, 11vw, 3rem);
+    }
+
+    .bn--b .bn__base {
+        display: block;
+        margin-top: 26px;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .bn--b .bn__acoes {
+        margin-top: 30px;
+    }
+}
+
+/* ================= C · ENDEREÇO =================
+   O logo e, no meio, uma barra de endereço grande digitando nomes de negócios:
+   o site é o endereço do seu negócio na internet, o lugar onde ele "mora". */
+.bn--c .bn__dentro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(560px, 44vw, 640px);
+    padding: 72px 0 80px;
+    text-align: center;
+}
+
+.bn--c .bn__marca {
+    width: clamp(260px, 26vw, 360px);
+}
+
+.bn-rotulo {
+    margin: 52px 0 14px;
+    color: #8a8a8a;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.bn-endereco {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    width: min(780px, 100%);
+    height: clamp(58px, 6.4vw, 90px);
+    padding: 0 clamp(18px, 2.4vw, 30px);
+    overflow: hidden;
+    border: 1px solid #2f2f2f;
+    border-radius: 12px;
+    background: #121212;
+    font-size: clamp(1.1rem, 2.6vw, 2.3rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.bn-endereco > svg {
+    flex: none;
+    width: 0.75em;
+    height: 0.75em;
+    fill: #8a8a8a;
+}
+
+.bn-endereco__cinza {
+    color: #6b6b6b;
+}
+
+.bn-endereco__cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.05em;
+    margin-left: 2px;
+    background: #f5f5f5;
+    vertical-align: -0.17em;
+    animation: bn-pisca 1s steps(1) infinite;
+}
+
+@keyframes bn-pisca {
+    50% {
+        opacity: 0;
+    }
+}
+
+.bn--c .bn__frase {
+    max-width: 46ch;
+    margin-top: 30px;
+}
+
+.bn--c .bn__acoes {
+    justify-content: center;
+    margin-top: 32px;
+}
+
+@media (max-width: 760px) {
+    .bn--c .bn__dentro {
+        min-height: 0;
+        padding: 48px 0 56px;
+    }
+
+    .bn--c .bn__marca {
+        width: min(100%, 340px);
+    }
+
+    .bn-rotulo {
+        margin-top: 40px;
+    }
+
+    .bn-endereco {
+        font-size: clamp(1.05rem, 5vw, 1.3rem);
+        border-radius: 10px;
+    }
+
+    .bn--c .bn__acoes {
+        align-self: stretch;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bn-endereco__cursor {
+        animation: none;
+    }
+}
+
+/* ================= D · TELÃO COM SITES =================
+   O banner de hoje sem o que deixa ele futurista: no lugar do código, uma janela
+   de navegador na mesma inclinação, passando pelos tipos de site (site, landing
+   page, loja e sistema). Sem circuitos, binários e listras; só duas cantoneiras. */
+.bn--d .bn__dentro {
+    display: flex;
+    align-items: center;
+    min-height: clamp(560px, 44vw, 640px);
+}
+
+.bn--d .bn__texto {
+    position: relative;
+    z-index: 1;
+    width: clamp(320px, 40vw, 580px);
+    padding: 72px 0 80px;
+}
+
+.bn--d .bn__frase {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid #333;
+}
+
+.bn-telao {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    perspective: 1500px;
+    -webkit-mask-image:
+        linear-gradient(90deg, transparent 38%, #000 60%),
+        linear-gradient(180deg, transparent 0%, #000 14%, #000 80%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(90deg, transparent 38%, #000 60%),
+        linear-gradient(180deg, transparent 0%, #000 14%, #000 80%, transparent 100%);
+    mask-composite: intersect;
+}
+
+.bn-navegador {
+    position: absolute;
+    top: 9%;
+    left: max(52%, calc(50% + 40px));
+    display: flex;
+    flex-direction: column;
+    width: 900px;
+    height: 600px;
+    overflow: hidden;
+    border: 1px solid #262626;
+    border-radius: 12px;
+    background: #101010;
+    box-shadow: 0 50px 90px rgba(0, 0, 0, 0.7);
+    transform: rotateY(-24deg) rotateX(5deg);
+    transform-origin: left center;
+}
+
+.bn-navegador__barra {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 16px;
+    border-bottom: 1px solid #222;
+    background: #0c0c0c;
+}
+
+.bn-navegador__barra i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #333;
+}
+
+.bn-navegador__barra b {
+    position: absolute;
+    top: 10px;
+    left: 30%;
+    width: 40%;
+    height: 18px;
+    border-radius: 9px;
+    background: #1c1c1c;
+}
+
+.bn-navegador__tela {
+    position: relative;
+    flex: 1;
+}
+
+.bn-navegador__tela img {
+    position: absolute;
+    filter: brightness(0.84);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0;
+    animation: bn-troca 16s infinite;
+}
+
+.bn-navegador__tela img:nth-child(2) { animation-delay: 4s; }
+.bn-navegador__tela img:nth-child(3) { animation-delay: 8s; }
+.bn-navegador__tela img:nth-child(4) { animation-delay: 12s; }
+
+@keyframes bn-troca {
+    0% { opacity: 0; }
+    4% { opacity: 1; }
+    25% { opacity: 1; }
+    29% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* A parte de trás da tela fica desfocada, como no banner de hoje */
+.bn-telao__desfoque {
+    position: absolute;
+    inset: 0;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    -webkit-mask-image: linear-gradient(90deg, transparent 72%, #000 96%);
+    mask-image: linear-gradient(90deg, transparent 72%, #000 96%);
+}
+
+/* Cantoneiras finas, as mesmas da seção Sobre */
+.bn-canto {
+    position: absolute;
+    z-index: 1;
+    width: 34px;
+    height: 34px;
+    pointer-events: none;
+}
+
+.bn-canto--cima {
+    top: 28px;
+    right: 28px;
+    border-top: 2px solid #3a3a3a;
+    border-right: 2px solid #3a3a3a;
+}
+
+.bn-canto--baixo {
+    bottom: 28px;
+    left: 28px;
+    border-bottom: 2px solid #3a3a3a;
+    border-left: 2px solid #3a3a3a;
+}
+
+@media (max-width: 900px) {
+    .bn--d .bn__dentro {
+        justify-content: center;
+        min-height: 560px;
+        text-align: center;
+    }
+
+    .bn--d .bn__texto {
+        width: min(90vw, 440px);
+    }
+
+    .bn-telao {
+        perspective: 1000px;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 86%, transparent 100%);
+        mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 86%, transparent 100%);
+    }
+
+    .bn-navegador {
+        top: 6%;
+        left: 6%;
+        width: 900px;
+        height: 88%;
+        opacity: 0.4;
+        transform: rotateX(14deg) rotateY(-16deg) rotateZ(-3deg);
+        transform-origin: left top;
+    }
+
+    /* camada escura por cima: o site vira cenário e o texto continua legível */
+    .bn-telao__desfoque {
+        -webkit-backdrop-filter: blur(1.5px);
+        backdrop-filter: blur(1.5px);
+        -webkit-mask-image: none;
+        mask-image: none;
+        background: linear-gradient(180deg, rgba(11, 11, 11, 0.35) 0%, rgba(11, 11, 11, 0.7) 40%, rgba(11, 11, 11, 0.8) 62%, rgba(11, 11, 11, 0.4) 100%);
+    }
+
+    .bn-canto--cima {
+        top: 18px;
+        right: 18px;
+    }
+
+    .bn-canto--baixo {
+        bottom: 18px;
+        left: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .bn-navegador {
+        left: 4%;
+        width: 620px;
+        transform: rotateX(16deg) rotateY(-18deg) rotateZ(-4deg);
+    }
+
+    .bn-canto {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+/* ================= E · O M FEITO DE SITES =================
+   O ícone gigante, preenchido com telas de sites que sobem devagar; o losango do
+   coração continua branco. Embaixo, o nome e DESENVOLVIMENTO WEB. */
+.bn--e .bn__dentro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(580px, 46vw, 680px);
+    padding: 64px 0 72px;
+    text-align: center;
+}
+
+.bn--e h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bn-mgrande {
+    position: relative;
+    display: block;
+    width: clamp(250px, 28vw, 400px);
+    aspect-ratio: 104 / 80;
+}
+
+.bn-mgrande__sites {
+    position: absolute;
+    display: block;
+    inset: 0;
+    overflow: hidden;
+    -webkit-mask: url("../imagens/mora-icone.svg") center / 100% 100% no-repeat;
+    mask: url("../imagens/mora-icone.svg") center / 100% 100% no-repeat;
+}
+
+.bn-mgrande__trilho {
+    display: flex;
+    flex-direction: column;
+    animation: bn-sobe 36s ease-in-out infinite alternate;
+}
+
+.bn-mgrande__trilho img {
+    display: block;
+    filter: grayscale(1) brightness(1.2) contrast(0.72);
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* sobe 4 telas menos a altura do M: (4 x 62,5% - 76,9%) / (4 x 62,5%) = 69,2% do trilho */
+@keyframes bn-sobe {
+    0%, 6% { transform: translateY(0); }
+    94%, 100% { transform: translateY(-69.2%); }
+}
+
+/* contorno fino do M e o losango do coração, brancos por cima das telas */
+.bn-mgrande__contorno {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.bn-mgrande__coracao {
+    position: absolute;
+    display: block;
+    top: 0;
+    left: 37.82%;
+    width: 24.36%;
+    height: 31.68%;
+    background: #f5f5f5;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.bn-nome {
+    display: block;
+    width: clamp(220px, 24vw, 340px);
+    margin-top: clamp(28px, 3vw, 40px);
+    line-height: 0;
+}
+
+.bn-nome svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: #f5f5f5;
+}
+
+.bn--e .bn__frase {
+    max-width: 44ch;
+    margin-top: 28px;
+}
+
+@media (max-width: 760px) {
+    .bn--e .bn__dentro {
+        min-height: 0;
+        padding: 48px 0 56px;
+    }
+
+    .bn-mgrande {
+        width: min(72vw, 280px);
+    }
+
+    .bn-nome {
+        width: min(64vw, 250px);
+    }
+
+    .bn--e .bn__frase {
+        max-width: 30ch;
+        margin-top: 22px;
+    }
+}
+
+/* ================= E · OUTROS RECHEIOS DO M (rodada 3) =================
+   O mesmo modelo E; só muda o que vai dentro do M. */
+.bn-mgrande__papel,
+.bn-mgrande__pixels {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* E1: a sombra do recorte pode passar um pouco da caixa */
+.bn-mgrande__papel {
+    overflow: visible;
+}
+
+/* E2: riscas um pouco apagadas, para o contorno e o coração continuarem
+   desenhando o M */
+.bn-mgrande__riscas {
+    opacity: 0.6;
+}
+
+/* E3: os losangos são desenhados no canvas e recortados no formato do M */
+.bn-mgrande__pixels {
+    -webkit-mask: url("../imagens/mora-icone.svg") center / 100% 100% no-repeat;
+    mask: url("../imagens/mora-icone.svg") center / 100% 100% no-repeat;
+}
+
+.bn-mgrande__pulsa {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bn-navegador__tela img {
+        animation: none;
+    }
+
+    .bn-navegador__tela img:first-child {
+        opacity: 1;
+    }
+
+    .bn-mgrande__trilho {
+        animation: none;
+    }
+}

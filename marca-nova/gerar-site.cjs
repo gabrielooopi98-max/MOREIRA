@@ -1,6 +1,7 @@
 // Arquivos da marca mora usados no site (em branco, para os fundos pretos):
 //   imagens/mora-icone.svg          o M com asas (cabeçalho, cartão e marca-d'água)
-//   imagens/mora-logo-completo.svg  M + mora. + DESENVOLVIMENTO WEB (banner, verso do cartão e rodapé)
+//   imagens/mora-logo.svg           "Mora.": o M do ícone no lugar do m + DESENVOLVIMENTO WEB (banner, verso do cartão e rodapé)
+//   imagens/mora-logo-completo.svg  M + mora. + DESENVOLVIMENTO WEB (versão anterior; o site não usa mais)
 //   marca-nova/compartilhar.svg     imagem do link compartilhado; o site usa ela em PNG: imagens/mora-compartilhar.png
 //                                   (depois de gerar o SVG, é preciso exportar o PNG de novo, em 1200 x 630)
 // montar(false) dá a versão sem a frase, se um dia precisar (hoje o site não usa).
@@ -65,12 +66,32 @@ function compartilhar() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#0b0b0b"/><path d="${cantos}" fill="none" stroke="#4a4a4a" stroke-width="2"/><g transform="translate(${r2(x)} ${r2(y)}) scale(${r2(k * 1000) / 1000})">${pecas}</g></svg>\n`;
 }
 
-module.exports = { icone, montar, montarEmpilhado, compartilhar, svg };
+// ---- logo: "Mora." com o M do ícone no lugar do m (pedido do Gabriel) ----
+// O M (104 x 80) entra como maiúscula: a base dele é a base das letras "ora.", que têm 60 de altura.
+// DESENVOLVIMENTO WEB vai embaixo, na largura toda.
+const VAO_M = 10; // entre o M e o o
+function nomeComIcone() {
+  const ic = icone();
+  const L = OPCOES[NOME].letras();
+  const n = palavra(L);
+  const yL = ic.h - n.H;
+  const tiraM = L.m.w + L.pares[0]; // "ora." começa depois do m e do primeiro espaço
+  const ora = n.pecas.slice(1).map((p) => ({ d: mover(p.d, ic.w + VAO_M - tiraM, yL), ev: p.ev }));
+  const largura = ic.w + VAO_M + n.largura - tiraM;
+  const yFrase = ic.h + VAO;
+  const fr = frase('DESENVOLVIMENTO WEB', largura, OPCOES[NOME].frase, FRASE);
+  const tag = fr.pecas.map((p) => ({ d: mover(p.d, 0, yFrase), ev: p.ev }));
+  return { pecas: [ic.peca, ...ora, ...tag], w: largura, h: yFrase + FRASE };
+}
+
+module.exports = { icone, montar, montarEmpilhado, nomeComIcone, compartilhar, svg };
 if (require.main === module) {
   const ic = icone();
   fs.writeFileSync(IMG + 'mora-icone.svg', svg([ic.peca], ic.w, ic.h));
   const b = montar(true);
   fs.writeFileSync(IMG + 'mora-logo-completo.svg', svg(b.pecas, b.w, b.h));
+  const nb = nomeComIcone();
+  fs.writeFileSync(IMG + 'mora-logo.svg', svg(nb.pecas, nb.w, nb.h));
   fs.writeFileSync(__dirname + '/compartilhar.svg', compartilhar());
-  console.log('ícone', r2(ic.w), r2(ic.h), '| completo', r2(b.w), r2(b.h), '| compartilhar.svg 1200 x 630');
+  console.log('ícone', r2(ic.w), r2(ic.h), '| completo', r2(b.w), r2(b.h), '| Mora.', r2(nb.w), r2(nb.h), '| compartilhar.svg 1200 x 630');
 }

@@ -1,0 +1,42 @@
+/* ===== Rodada 5: mesa de trabalho vista de cima (protótipo) ===== */
+.mesa { background: #121212; }
+.mesa::before { display: none; }
+.mesa__cena img { display: block; }
+
+@media (min-width: 1101px) {
+    .mesa__cena {
+        position: absolute;
+        inset: 0;
+    }
+    .mesa__cena img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: left center;
+    }
+    .mesa .banner {
+        min-height: clamp(560px, 46vw, 680px);
+        align-items: flex-end;
+        padding: 56px 0;
+    }
+    .mesa .banner__marca,
+    .mesa .banner__frase {
+        width: 440px;
+        z-index: 1;
+    }
+    .mesa .banner { --m: 190px; }
+    .mesa .banner__nome { width: 250px; margin-top: 30px; }
+    .mesa .banner__frase { max-width: none; padding: 0 24px; }
+}
+
+@media (max-width: 1100px) {
+    /* a cena tem o mesmo fundo da seção, então pode ficar centralizada sem emenda */
+    .mesa__cena { display: block; margin: 0 -24px; }
+    .mesa__cena img { width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
+    .mesa .banner { min-height: 0; padding: 40px 0 64px; --m: min(34vw, 180px); }
+    .mesa .banner__nome { width: min(56vw, 240px); margin-top: 26px; }
+}
+@media (max-width: 600px) {
+    .mesa__cena { margin: 0 -20px; }
+    .mesa .banner { padding: 32px 0 56px; }
+}
