@@ -159,7 +159,6 @@ renderizarServicos(servicos);
             <path d="M6 ${y} H150 L180 ${curva} H300 L330 ${y} H430" />
             <circle class="banner-desenhos__ponta" cx="6" cy="${y}" r="5" />
             <circle class="banner-desenhos__ponta" cx="430" cy="${y}" r="5" />
-            <text x="240" y="${cima ? 24 : 96}" class="banner-desenhos__binario">${cima ? '0100010100' : '0010100010'}</text>
             ${cima ? DETALHES_CIMA : DETALHES_BAIXO}
         `;
         return el;

@@ -2881,15 +2881,6 @@ html {
     fill: #fff;
 }
 
-.banner-desenhos__binario {
-    text-anchor: middle;
-    fill: #f5f5f5;
-    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-}
-
 .banner-desenhos__moldura {
     position: absolute;
     bottom: 44px;
@@ -4185,17 +4176,19 @@ h3 {
     text-wrap: balance;
 }
 
-/* Traço curto entre a frase e os parágrafos */
+/* O M da marca entre a frase e os parágrafos: a marca assina a frase principal.
+   O desenho é o mesmo SVG do cabeçalho, usado como máscara para sair em preto. */
 .area-sobre-mim .info-sobre-mim::after {
     content: "";
     grid-column: 1 / -1;
     grid-row: 2;
     justify-self: center;
-    width: 48px;
-    height: 3px;
+    width: 42px;
+    height: 32px;
     margin: clamp(32px, 4vw, 44px) 0;
-    border-radius: 2px;
     background: #0b0b0b;
+    -webkit-mask: url("imagens/mora-icone.svg") center / contain no-repeat;
+    mask: url("imagens/mora-icone.svg") center / contain no-repeat;
 }
 
 .area-sobre-mim .info-sobre-mim > p:nth-child(2),
@@ -4234,6 +4227,8 @@ h3 {
     .area-sobre-mim .info-sobre-mim::after {
         order: 2;
         align-self: center;
+        width: 36px;
+        height: 28px;
         margin: 28px 0;
     }
 
@@ -5413,7 +5408,7 @@ body {
 }
 
 /* ========== BANNER DA MARCA ==========
-   O cabeçalho mostra só o ícone; o nome completo (GMMF Web Development)
+   O cabeçalho mostra só o ícone; o nome completo (mora.)
    aparece uma vez, grande, no banner, com a letra do próprio logo.
    Embaixo dele, como uma assinatura: quem desenvolve e o cargo.
    Ordem: marca > assinatura > botão. No banner, só os textos têm animação de entrada; o resto fica parado */
@@ -5423,7 +5418,7 @@ body {
     height: 36px;
 }
 
-/* Nome da marca: o logo completo (ícone + GMMF Web Development) */
+/* Nome da marca: o logo completo (ícone + mora.) */
 .info-perfil h1.titulo-marca {
     margin: 0;
     line-height: 0;
@@ -5910,7 +5905,7 @@ body {
 .cartao--frente::after {
     content: "";
     position: absolute;
-    background: url("imagens/marca-icone.webp") no-repeat;
+    background: url("imagens/mora-icone.svg") no-repeat;
     opacity: 0.08;
     pointer-events: none;
 }
@@ -6021,22 +6016,42 @@ body {
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
+/* Nome em destaque: "Gabriel Moreira" forte, sobrenome mais leve embaixo.
+   O cargo vem em letras espaçadas (como o WEB DEVELOPMENT da logo),
+   separado do nome por um traço curto. */
 .cartao__nome {
     margin: 0;
-    font-size: 1.16rem;
+    font-size: 1.5rem;
     font-weight: 700;
-    line-height: 1.22;
-    letter-spacing: -0.01em;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
 }
 
 .cartao__nome span {
     display: block;
 }
 
+.cartao__nome span + span {
+    font-weight: 400;
+}
+
 .cartao__cargo {
-    margin: 6px 0 0;
+    margin: 14px 0 0;
+    padding-left: 0.22em; /* compensa o espaço depois da última letra */
     color: #4b4b4b;
-    font-size: 0.92rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.cartao__cargo::before {
+    content: "";
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 0 auto 12px;
+    background: #0b0b0b;
 }
 
 .cartao__contatos {
@@ -6170,7 +6185,7 @@ body {
         width: 94%;
         aspect-ratio: 1.75;
         margin-top: -8%;
-        padding: 0 0 0 6%;
+        padding: 0 0 0 5%;
     }
 
     .cartao__conteudo {
@@ -6179,7 +6194,7 @@ body {
     }
 
     .cartao__pessoa {
-        padding-right: 20px;
+        padding-right: 14px;
     }
 
     .cartao__marca {
@@ -6189,21 +6204,28 @@ body {
 
     .cartao__contatos {
         margin: 0;
-        padding: 4px 0 4px 20px;
+        padding: 4px 0 4px 16px;
         border-top: 0;
         border-left: 1px solid #0b0b0b;
     }
 
     .cartao__nome {
-        font-size: 1.08rem;
+        font-size: 1.3rem;
     }
 
     .cartao__cargo {
-        font-size: 0.86rem;
+        margin-top: 12px;
+        padding-left: 0.18em;
+        font-size: 0.64rem;
+        letter-spacing: 0.18em;
+    }
+
+    .cartao__cargo::before {
+        margin-bottom: 10px;
     }
 
     .cartao__contatos a {
-        font-size: 0.84rem;
+        font-size: 0.82rem;
     }
 
     .cartao--frente::before,
@@ -6280,7 +6302,7 @@ body {
     }
 
     .cartao__nome {
-        font-size: 1.05rem;
+        font-size: 1.3rem;
     }
 
     .cartao__contatos a {
@@ -7279,121 +7301,207 @@ a.whats-flutuante:focus-visible {
     }
 }
 
-/* ========== SOLUÇÕES: OPÇÕES EM LISTA ==========
-   Sem cartões nem pílulas: as opções são uma lista separada por linhas finas.
-   A escolhida fica com o texto em preto e um traço preto à esquerda. */
+/* ========== SOLUÇÕES: OPÇÕES COMO BOTÕES ==========
+   Cada opção é um botão de verdade: caixa branca com borda fina, cantos retos
+   e, à direita, uma célula com a seta (o mesmo desenho dos botões do site).
+   A escolhida fica preta, com a seta apontando para o painel aberto. Acima,
+   uma linha curta avisa que dá para escolher. */
+#competencias {
+    --seta-preta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0b' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");
+    --seta-branca: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");
+    --seta-branca-baixo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
+}
+
+#competencias .servicos__dica {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    color: #5c5c5c;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+#competencias .servicos__dica::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    background: #0b0b0b;
+}
+
+.servicos:not(.servicos--pronto) .servicos__dica {
+    display: none;
+}
+
 #competencias .servicos__abas {
-    gap: 0;
-    border-top: 1px solid #dcdcdc;
+    gap: 8px;
+    border-top: 0;
 }
 
 #competencias .servicos__aba {
-    padding: 22px 16px 22px 24px;
-    border: 0;
-    border-bottom: 1px solid #dcdcdc;
-    border-radius: 0;
-    background: transparent;
+    align-content: center;
+    min-height: 0;
+    padding: 18px 70px 18px 20px;
+    border: 1px solid #d4d4d4;
+    border-radius: 2px;
+    background: #fff;
     box-shadow: none;
-    transition: color 0.2s ease;
-}
-
-#competencias .servicos__aba .servicos__aba-titulo {
-    color: #4b4b4b;
-    transition: color 0.2s ease;
-}
-
-#competencias .servicos__aba[aria-selected="true"] {
-    background: transparent;
-    box-shadow: none;
-}
-
-#competencias .servicos__aba[aria-selected="true"] .servicos__aba-titulo {
     color: #0b0b0b;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 #competencias .servicos__aba::before {
-    top: -1px;
-    bottom: -1px;
-    border-radius: 0;
+    display: none;
 }
 
+/* Célula da seta, separada por uma linha fina */
+#competencias .servicos__aba::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 52px;
+    border-left: 1px solid #d4d4d4;
+    background: var(--seta-preta) center / 16px 16px no-repeat;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#competencias .servicos__aba .servicos__aba-num {
+    color: #8c8c8c;
+}
+
+#competencias .servicos__aba .servicos__aba-titulo {
+    color: #0b0b0b;
+    font-size: 1.05rem;
+    transition: color 0.2s ease;
+}
+
+#competencias .servicos__aba .servicos__aba-resumo {
+    color: #666;
+    font-size: 0.88rem;
+    transition: color 0.2s ease;
+}
+
+/* A opção escolhida */
+#competencias .servicos__aba[aria-selected="true"] {
+    border-color: #0b0b0b;
+    background: #0b0b0b;
+    box-shadow: none;
+    color: #fff;
+}
+
+#competencias .servicos__aba[aria-selected="true"] .servicos__aba-num,
+#competencias .servicos__aba[aria-selected="true"] .servicos__aba-titulo {
+    color: #fff;
+}
+
+#competencias .servicos__aba[aria-selected="true"] .servicos__aba-resumo {
+    color: #b8b8b8;
+}
+
+#competencias .servicos__aba[aria-selected="true"]::after {
+    border-left-color: rgba(255, 255, 255, 0.2);
+    background-image: var(--seta-branca);
+}
+
+/* Passar o mouse: a borda escurece e a célula da seta fica preta */
 @media (hover: hover) {
     #competencias .servicos__aba[aria-selected="false"]:hover {
-        background: transparent;
+        border-color: #0b0b0b;
+        background: #fff;
     }
 
     #competencias .servicos__aba[aria-selected="false"]:hover .servicos__aba-titulo {
         color: #0b0b0b;
     }
+
+    #competencias .servicos__aba[aria-selected="false"]:hover::after {
+        border-left-color: #0b0b0b;
+        background-color: #0b0b0b;
+        background-image: var(--seta-branca);
+    }
 }
 
-/* Tablet e celular: as quatro opções lado a lado (duas por linha no celular),
-   com número e nome, separadas por linhas finas */
+/* Tablet e celular: o painel abre embaixo das opções, então a seta da
+   escolhida aponta para baixo. Tablet: duas por linha; celular: uma por linha,
+   com o resumo, para ficar claro que cada linha é uma opção. */
 @media (max-width: 960px) {
+    #competencias .servicos__dica {
+        margin: 0;
+    }
+
     #competencias .servicos__abas {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
         padding: 0;
         border: 0;
-        border-top: 1px solid #dcdcdc;
         border-radius: 0;
         background: transparent;
     }
 
     #competencias .servicos__aba {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-start;
-        gap: 6px;
-        min-height: 0;
-        padding: 16px 14px 15px 18px;
-        color: #0b0b0b;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: start;
+        justify-content: stretch;
+        column-gap: 14px;
+        row-gap: 3px;
+        padding: 16px 64px 16px 18px;
+        border-radius: 2px;
         text-align: left;
-    }
-
-    #competencias .servicos__aba + .servicos__aba {
-        border-left: 1px solid #dcdcdc;
     }
 
     #competencias .servicos__aba .servicos__aba-num {
         display: block;
-        padding-top: 0;
+        padding-top: 3px;
         font-size: 0.75rem;
     }
 
-    #competencias .servicos__aba .servicos__aba-titulo {
-        font-size: 0.9rem;
-        font-weight: 600;
-        line-height: 1.25;
-    }
-
-    #competencias .servicos__aba::before {
+    #competencias .servicos__aba .servicos__aba-resumo {
         display: block;
-        top: -1px;
-        bottom: -1px;
-        left: -1px;
-        width: 3px;
     }
 
-    #competencias .servicos__aba[aria-selected="true"] {
-        color: #0b0b0b;
+    #competencias .servicos__aba .servicos__aba-titulo {
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    #competencias .servicos__aba::after {
+        width: 48px;
+    }
+
+    #competencias .servicos__aba[aria-selected="true"]::after {
+        background-image: var(--seta-branca-baixo);
     }
 }
 
 @media (max-width: 600px) {
     #competencias .servicos__abas {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: 1fr; /* as quatro opções com a mesma altura, mesmo quando um nome quebra a linha */
-        align-items: stretch;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
     }
 
-    #competencias .servicos__aba + .servicos__aba {
-        border-left: 0;
+    #competencias .servicos__aba {
+        padding: 14px 60px 14px 16px;
     }
 
-    #competencias .servicos__aba:nth-child(even) {
-        border-left: 1px solid #dcdcdc;
+    #competencias .servicos__aba .servicos__aba-titulo {
+        font-size: 0.98rem;
+    }
+
+    #competencias .servicos__aba .servicos__aba-resumo {
+        font-size: 0.84rem;
+    }
+
+    #competencias .servicos__aba::after {
+        width: 46px;
     }
 }
 
@@ -7737,7 +7845,8 @@ a.whats-flutuante:focus-visible {
    O mesmo cinza claro de sempre, com um grão de papel bem fino (o site
    "impresso" no mesmo papel do cartão de visita) no lugar da grade de pontos.
    Em telas largas, duas linhas-guia finas logo fora da coluna do conteúdo,
-   com marcas a cada 96px, como a margem de uma folha técnica. */
+   com marcas a cada 96px, como a margem de uma folha técnica; em telas
+   menores, a mesma régua fica dentro da margem lateral. */
 :root {
     --fundo-papel: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27p%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.8%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeDiffuseLighting%20lighting-color%3D%27%23fff%27%20surfaceScale%3D%271.2%27%3E%3CfeDistantLight%20azimuth%3D%2745%27%20elevation%3D%2760%27%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23p)%27%20opacity%3D%270.1%27%2F%3E%3C%2Fsvg%3E");
     --fundo-guia: #e2e2e2;
@@ -7749,6 +7858,39 @@ body {
     background-size: 220px 220px;
     background-repeat: repeat;
     background-attachment: scroll;
+}
+
+/* Telas menores: a mesma régua, agora dentro da margem lateral (no meio
+   dos 20 a 24px que sobram entre a borda da tela e o conteúdo). */
+@media (max-width: 1259px) {
+    body {
+        background-image:
+            linear-gradient(var(--fundo-guia), var(--fundo-guia)),
+            linear-gradient(var(--fundo-guia), var(--fundo-guia)),
+            repeating-linear-gradient(180deg, var(--fundo-guia) 0 1px, transparent 1px 96px),
+            repeating-linear-gradient(180deg, var(--fundo-guia) 0 1px, transparent 1px 96px),
+            var(--fundo-papel);
+        background-position:
+            left 10px top 0,
+            right 10px top 0,
+            left 8px top 48px,
+            right 8px top 48px,
+            0 0;
+        background-size: 1px 100%, 1px 100%, 5px 100%, 5px 100%, 220px 220px;
+        background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 1259px) {
+    body {
+        background-position:
+            left 12px top 0,
+            right 12px top 0,
+            left 9px top 48px,
+            right 9px top 48px,
+            0 0;
+        background-size: 1px 100%, 1px 100%, 7px 100%, 7px 100%, 220px 220px;
+    }
 }
 
 @media (min-width: 1260px) {
@@ -7768,6 +7910,44 @@ body {
         background-size: 1px 100%, 1px 100%, 7px 100%, 7px 100%, 220px 220px;
         background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
     }
+}
+
+/* ========== MARCA MORA ==========
+   O ícone é o M com asas: mais largo que alto (104 x 80). No cabeçalho ele fica um
+   pouco mais baixo que o bloco quadrado de antes, para ter o mesmo peso */
+.topo .marca img {
+    height: 28px;
+}
+
+@media (max-width: 760px) {
+    .topo .marca img {
+        height: 26px;
+    }
+}
+
+@media (max-width: 359px) {
+    .topo .marca img {
+        height: 23px;
+    }
+}
+
+.contato__cartoes .cartao__marca {
+    width: 42px;
+}
+
+@container (min-width: 580px) {
+    .contato__cartoes .cartao__marca {
+        width: 38px;
+    }
+}
+
+/* A marca-d'água: o M tem menos tinta que o bloco de antes, então fica um pouco mais forte */
+.contato__cartoes .cartao--verso::after {
+    opacity: 0.06;
+}
+
+.contato__cartoes .cartao--frente::after {
+    opacity: 0.09;
 }
 
 /* ========== ROLAGEM: CONTEÚDO APARECE SUAVEMENTE (js/revelar.js) ==========

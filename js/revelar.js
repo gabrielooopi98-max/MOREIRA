@@ -11,6 +11,7 @@
         ['.info-sobre-mim > p', true],
         ['#competencias > h2', false],
         ['.intro-competencias', false],
+        ['.servicos__dica', false],
         ['.servicos__abas', false],
         ['.servicos__paineis', false],
         ['.processo__titulo', false],
